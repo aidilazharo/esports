@@ -427,7 +427,7 @@ function buildInvitationEmail(
     $safeUnsubscribeUrl = h($unsubscribeUrl);
     $safeReference = h($reference);
 
-    $subject = 'Bina Bakat Digital dan Perkukuh Kemudahan STEM di ' . $schoolName . ' — Daftar Dahulu, Bayar Kemudian';
+    $subject = 'Jemputan Penyertaan Program STEM dan Sukan Elektronik (STEM eSports) — ' . $schoolName;
     $safeSubject = h($subject);
 
     $html = <<<HTML
@@ -505,11 +505,11 @@ function buildInvitationEmail(
 
     <div style="background:#0d6efd;color:#ffffff;padding:20px;border-radius:10px;margin:0 0 18px;">
         <div style="font-size:12px;font-weight:bold;letter-spacing:.5px;">STEM · TVET · AI · SUKAN ELEKTRONIK</div>
-        <h1 style="font-size:22px;line-height:1.3;margin:8px 0;">Bersama membina generasi pencipta teknologi</h1>
-        <p style="margin:0;font-size:14px;">Peluang memperkasa murid, guru dan kemudahan pembelajaran di {$safeSchoolName}.</p>
+        <h1 style="font-size:22px;line-height:1.3;margin:8px 0;">Jemputan Menyertai Program STEM eSports</h1>
+        <p style="margin:0;font-size:14px;">Bersama {$safeSchoolName} membina generasi pencipta teknologi.</p>
     </div>
-    <p style="margin:0 0 12px;">Bayangkan murid bukan sekadar menggunakan teknologi, malah berpeluang mencipta, menyelesaikan masalah, bekerjasama dan membina keyakinan melalui aktiviti pembelajaran yang menyeronokkan.</p>
-    <p style="margin:0 0 14px;"><strong>Metadata Berhad (1573083-A)</strong> menjemput <strong>{$safeSchoolName}</strong> menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik, satu inisiatif untuk membantu sekolah memperluas peluang pembelajaran digital secara berstruktur.</p>
+    <p style="margin:0 0 12px;"><strong>Metadata Berhad (1573083-A)</strong> dengan sukacitanya menjemput <strong>{$safeSchoolName}</strong> menyertai <strong>Program Pembangunan Bakat STEM dan Sukan Elektronik (STEM eSports)</strong>, sebuah inisiatif pembelajaran berstruktur yang menggabungkan STEM, TVET, kecerdasan buatan dan sukan elektronik.</p>
+    <p style="margin:0 0 14px;">Melalui program ini, pihak sekolah berpeluang memperkasa kokurikulum, mencungkil bakat murid serta membina kemahiran teknologi, kreativiti, pemikiran kritis dan kerjasama berpasukan. Bersama-sama, kita dapat membantu murid beralih daripada pengguna teknologi kepada pencipta teknologi.</p>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Apa manfaat kepada sekolah?</h2>
     <ul style="padding-left:20px;margin:0 0 14px;">
         <li><strong>Murid:</strong> meneroka STEM, TVET, AI, simulasi, pembangunan permainan dan sukan elektronik sambil membina kemahiran insaniah.</li>
@@ -521,16 +521,21 @@ function buildInvitationEmail(
         <img src="data:image/png;base64,{$equipmentPreviewBase64}" alt="Ilustrasi kemudahan teknologi" width="260" style="width:260px;max-width:100%;height:auto;border:0;">
     </div>
     <div style="padding:15px;background:#eef5ff;border:1px solid #cfe2ff;border-radius:8px;margin:16px 0;">
-        <h2 style="font-size:17px;margin:0 0 8px;color:#084298;">Daftar dahulu, bayar kemudian</h2>
-        <p style="margin:0 0 8px;">Murid boleh mendaftar <strong>tanpa bayaran pendahuluan</strong>. Bayaran keahlian tahunan RM100 seorang hanya dibuka apabila sekolah mencapai sekurang-kurangnya <strong>30 murid berdaftar</strong>. Kupon sah boleh digunakan mengikut terma program.</p>
-        <p style="margin:0;">Keahlian setahun diaktifkan melalui bayaran sah atau penebusan kupon. Kelayakan peralatan, termasuk TV, aksesori dan PS5, dikira mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta tertakluk kepada syarat program.</p>
+        <h2 style="font-size:17px;margin:0 0 8px;color:#084298;">Penyertaan dan kemudahan program</h2>
+        <p style="margin:0 0 8px;">Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.</p>
+        <p style="margin:0;font-size:13px;">Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Tiada yuran penyertaan dikenakan kepada guru pasukan.</p>
     </div>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Mulakan dengan langkah mudah</h2>
     <ol style="padding-left:20px;margin:0 0 14px;"><li>Daftarkan sekolah dan lantik guru penyelaras.</li><li>Jemput murid mendaftar secara sukarela dengan kebenaran ibu bapa atau penjaga.</li><li>Pantau pencapaian pendaftaran dan kelayakan program melalui portal sekolah.</li></ol>
     <p style="text-align:center;margin:20px 0;"><a href="{$safeRegisterUrl}" style="display:inline-block;background:#0d6efd;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Daftar Sekolah</a></p>
     <p style="text-align:center;margin:0 0 16px;"><a href="{$safeTeacherUrl}">Daftar Guru</a> &nbsp;·&nbsp; <a href="{$safeStudentUrl}">Daftar Murid</a> &nbsp;·&nbsp; <a href="{$safeWebsiteUrl}">Maklumat Program</a></p>
     <p style="font-size:13px;margin:0 0 14px;">Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
-    <p style="margin:0 0 14px;">Kami ingin bekerjasama dengan pihak tuan/puan untuk membuka lebih banyak peluang kepada murid dan memperkukuh ekosistem pembelajaran sekolah. Hubungi kami di <strong>09-5818322</strong> untuk maklumat lanjut.</p>
+    <p style="margin:0 0 14px;">Kami amat mengalu-alukan penyertaan pihak sekolah. Untuk mengetahui lebih lanjut tentang modul, kemudahan dan tatacara penyertaan, sila imbas kod QR Laman Web atau WhatsApp di atas, atau gunakan pautan berikut.</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;">
+        <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Laman Web Program</a></td>
+        <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#198754;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Sertai WhatsApp</a></td></tr>
+    </table>
+    <p style="font-size:13px;margin:0 0 14px;">Pertanyaan: <strong>09-5818322</strong></p>
     <p style="margin:0 0 6px;">Sekian, terima kasih.</p>
 
     <img src="data:image/png;base64,{$signatureBase64}" alt="Tandatangan" width="108" style="display:block;width:108px;max-width:100%;height:auto;border:0;background-color:transparent;margin:8px 0 4px 0;">
@@ -562,9 +567,11 @@ Rujukan: {$reference}
 
 Tuan/Puan Pengetua / Guru Besar,
 
-BERSAMA MEMBINA GENERASI PENCIPTA TEKNOLOGI DI {$schoolName}
+JEMPUTAN MENYERTAI PROGRAM STEM ESPORTS — {$schoolName}
 
-Metadata Berhad (1573083-A) menjemput sekolah tuan/puan menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik untuk membantu murid membina kemahiran teknologi, menyelesaikan masalah, bekerjasama dan meningkatkan keyakinan.
+Metadata Berhad (1573083-A) dengan sukacitanya menjemput sekolah tuan/puan menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik (STEM eSports), sebuah inisiatif pembelajaran berstruktur yang menggabungkan STEM, TVET, kecerdasan buatan dan sukan elektronik.
+
+Program ini membantu sekolah memperkasa kokurikulum, mencungkil bakat murid dan membina kemahiran teknologi, kreativiti, pemikiran kritis serta kerjasama berpasukan.
 
 MANFAAT KEPADA SEKOLAH
 - Murid: pembelajaran STEM, TVET, AI, simulasi, pembangunan permainan dan sukan elektronik.
@@ -572,9 +579,9 @@ MANFAAT KEPADA SEKOLAH
 - Sekolah: peluang memperkukuh kokurikulum dan kemudahan teknologi melalui pencapaian penyertaan yang layak.
 - Pengiktirafan: peluang pertandingan dan sijil tertakluk kepada syarat serta penyempurnaan modul.
 
-DAFTAR DAHULU, BAYAR KEMUDIAN
-Murid boleh mendaftar tanpa bayaran pendahuluan. Bayaran keahlian tahunan RM100 seorang hanya dibuka apabila sekolah mencapai sekurang-kurangnya 30 murid berdaftar. Kupon sah boleh digunakan mengikut terma program. Keahlian setahun diaktifkan melalui bayaran sah atau penebusan kupon.
-Kelayakan peralatan termasuk TV, aksesori dan PS5 dikira mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta tertakluk kepada syarat program.
+PENYERTAAN DAN KEMUDAHAN PROGRAM
+Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.
+Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Tiada yuran penyertaan dikenakan kepada guru pasukan.
 
 MULAKAN DENGAN LANGKAH MUDAH
 1. Daftar sekolah: {$registerUrl}
@@ -584,7 +591,11 @@ MULAKAN DENGAN LANGKAH MUDAH
 
 Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.
 
-Mari bekerjasama untuk memperkukuh peluang pembelajaran murid. Hubungi 09-5818322 untuk maklumat lanjut.
+Kami amat mengalu-alukan penyertaan pihak sekolah. Imbas kod QR dalam e-mel HTML atau gunakan pautan berikut untuk maklumat program dan pertanyaan:
+
+Laman Web Program: {$websiteUrl}
+WhatsApp: {$whatsappUrl}
+Pertanyaan: 09-5818322
 
 Sekian, terima kasih.
 
