@@ -235,6 +235,7 @@ require 'includes/header.php';
     </div>
 </div>
 
-<script src="assets/js/register_teacher.js"></script>
+<script src="/assets/js/registration-directory.js?v=1"></script>
+<script src="/assets/js/register_teacher.js?v=directory-2"></script>
 
 <?php require 'includes/footer.php'; ?>

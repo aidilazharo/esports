@@ -369,14 +369,11 @@
                 limit: '30',
             });
 
-            const data = await fetchJson(
-                `api/registration/schools.php?${params.toString()}`,
-                {
-                    headers: {'Accept': 'application/json'},
-                    cache: 'default',
-                    signal: schoolController.signal,
-                }
-            );
+            const signal=schoolController.signal;
+            let data;
+            try {data=await window.esportsRegistrationDirectory.search(q,Number(params.get('limit')),false);}
+            catch(_){data=await fetchJson(`api/registration/schools.php?${params.toString()}`,{headers:{Accept:'application/json'},cache:'default',signal});}
+            if(signal.aborted)return;
 
             const schools = Array.isArray(data.schools)
                 ? data.schools
@@ -390,8 +387,9 @@
             renderSchools(schools);
 
             schoolSearchResult.textContent =
-                `${schools.length} SCHOOL`
-                + `${schools.length === 1 ? '' : 'S'} FOUND.`;
+                typeof data.total==='number'&&data.total>schools.length
+                    ? `SHOWING ${schools.length} OF ${data.total} SCHOOLS. TYPE NAME OR CODE TO FILTER.`
+                    : `${schools.length} SCHOOL${schools.length===1?'':'S'} FOUND.`;
 
             schoolSearchResult.className =
                 'form-text text-success';

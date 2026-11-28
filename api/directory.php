@@ -59,7 +59,7 @@ if ($role === 'parent' && $parentId <= 0) {
 
 try {
     $snapshot = esportsDirectorySnapshotRead($kind);
-    if ($snapshot === null) {
+    if (!esportsDirectorySnapshotFresh($snapshot)) {
         esportsDirectoryRespond(503, [
             'success' => false,
             'message' => 'Directory is being prepared. Retry after the scheduled refresh.',

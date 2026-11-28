@@ -379,6 +379,7 @@ require 'includes/header.php';
     </div>
 </div>
 
-<script src="assets/js/register_school.js?v=20260929-1"></script>
+<script src="/assets/js/registration-directory.js?v=1"></script>
+<script src="/assets/js/register_school.js?v=directory-2"></script>
 
 <?php require 'includes/footer.php'; ?>

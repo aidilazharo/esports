@@ -148,6 +148,52 @@ function esportsDirectorySnapshotWrite(string $kind, iterable $rows): int
     return $count;
 }
 
+/** Freshness guard: daily snapshots may be up to 26 hours old. */
+function esportsDirectorySnapshotFresh(?array $snapshot,int $maxAge=93600): bool
+{
+    $timestamp=strtotime((string)($snapshot['generated_at']??''));
+    return $timestamp!==false && $timestamp<=time()+60 && $timestamp>=time()-$maxAge;
+}
+
+/** Project public registration fields explicitly; never expose a raw private snapshot. */
+function esportsDirectoryRegistrationSchools(array $rows): array
+{
+    return array_values(array_map(static fn($r)=>[
+        'id'=>(int)$r['id'],'code'=>(string)($r['code']??''),'name'=>(string)($r['name']??''),
+        'type'=>(string)($r['type']??''),'state'=>(string)($r['state']??''),
+        'district'=>(string)($r['district']??''),'has_coach'=>(bool)($r['has_coach']??false)
+    ],array_filter($rows,static fn($r)=>is_array($r)&&(int)($r['id']??0)>0)));
+}
+
+function esportsDirectoryRegistrationTeachers(array $rows,int $schoolId): array
+{
+    $result=[];
+    if($schoolId<=0)return $result;
+    foreach($rows as $r){
+        if(!is_array($r)||(int)($r['school_id']??0)!==$schoolId||(int)($r['id']??0)<=0)continue;
+        $result[]=['id'=>(int)$r['id'],'full_name'=>(string)($r['full_name']??''),'position'=>trim((string)($r['position']??''))];
+    }
+    usort($result,static fn($a,$b)=>strcasecmp($a['full_name'],$b['full_name'])?:($a['id']<=>$b['id']));
+    return $result;
+}
+
+/** Invalidate only affected snapshots after writes. Private searches fail closed until rebuild. */
+function esportsDirectoryInvalidateForTable(string $table): void
+{
+    $kinds=match($table){
+        'schools'=>['schools','schools_admin','teachers','students','parents'],
+        'teachers'=>['teachers'],
+        'students'=>['students','schools_admin','parents'],
+        'guardians','student_guardians'=>['parents'],
+        'coaches'=>['schools'],
+        default=>[],
+    };
+    foreach($kinds as $kind){
+        try{esportsDirectorySnapshotInvalidate($kind);}
+        catch(Throwable $e){error_log('Directory invalidation failed: '.$kind);}
+    }
+}
+
 function esportsDirectorySnapshotInvalidate(string $kind): void
 {
     $file = esportsDirectorySnapshotFile($kind);

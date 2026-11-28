@@ -38,6 +38,15 @@ try {
     );
     directoryTestAssert($filtered['total'] === 1, 'Guest can search public school state.');
 
+    directoryTestAssert(esportsDirectorySnapshotFresh($snapshot),'Fresh snapshot accepted.');
+    directoryTestAssert(!esportsDirectorySnapshotFresh(['generated_at'=>'2000-01-01T00:00:00Z']),'Expired snapshot rejected.');
+    $public=esportsDirectoryRegistrationSchools([['id'=>1,'code'=>'A','name'=>'School','contact_email'=>'private@example.test','identity_number'=>'secret']]);
+    directoryTestAssert(!isset($public[0]['contact_email'])&&!isset($public[0]['identity_number']),'Public projection excludes private fields.');
+    $registrationTeachers=esportsDirectoryRegistrationTeachers([
+        ['id'=>1,'school_id'=>1,'full_name'=>'Teacher A','email'=>'private@example.test','position'=>'Coach'],
+        ['id'=>2,'school_id'=>2,'full_name'=>'Teacher B','position'=>'Teacher']
+    ],1);
+    directoryTestAssert(count($registrationTeachers)===1 && array_keys($registrationTeachers[0])===['id','full_name','position'],'Registration teachers scoped and minimized.');
     $students = [
         ['id'=>3, 'school_id'=>1, 'full_name'=>'STUDENT ONE'],
         ['id'=>4, 'school_id'=>2, 'full_name'=>'STUDENT TWO'],

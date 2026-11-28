@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__.'/../../includes/directory_snapshot.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -34,6 +34,20 @@ try {
         );
     }
 
+    try{
+        $schools=esportsDirectorySnapshotRead('schools');
+        $staff=esportsDirectorySnapshotRead('teachers');
+        if(esportsDirectorySnapshotFresh($schools)&&esportsDirectorySnapshotFresh($staff)){
+            foreach($schools['rows'] as $school){
+                if((int)($school['id']??0)!==$schoolId)continue;
+                $teachers=esportsDirectoryRegistrationTeachers($staff['rows'],$schoolId);
+                // A new teacher may have registered since the snapshot. Empty results use live fallback.
+                if($teachers)teacherListJson(['success'=>true,'school_id'=>$schoolId,'source'=>'snapshot','generated_at'=>$staff['generated_at'],'count'=>count($teachers),'teachers'=>$teachers]);
+                break;
+            }
+        }
+    }catch(Throwable $e){error_log('Teacher directory read failed.');}
+    require_once __DIR__.'/../../config.php';
     $schoolStmt = $pdo->prepare(
         'SELECT id
          FROM schools

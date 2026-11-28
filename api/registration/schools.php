@@ -4,15 +4,19 @@ declare(strict_types=1);
 // Use a generated public snapshot for broad searches without opening MySQL.
 // Full exact registration details still come from the current database.
 require_once __DIR__ . '/../../includes/directory_snapshot.php';
+require_once __DIR__ . '/../../registration_api_cache.php';
 $directorySchoolSnapshot = null;
+$directorySchoolFallback = null;
 if (!(($_GET['exact'] ?? '') === '1' && ($_GET['details'] ?? '') === '1')) {
     try {
-        $directorySchoolSnapshot = esportsDirectorySnapshotRead('schools');
+        $candidate=esportsDirectorySnapshotRead('schools');
+        if(esportsDirectorySnapshotFresh($candidate))$directorySchoolSnapshot=$candidate;
+        if($directorySchoolSnapshot===null)$directorySchoolFallback=registrationApiCacheGet('registration-schools-v4',300);
     } catch (Throwable $e) {
         error_log('School snapshot unavailable: ' . $e->getMessage());
     }
 }
-if (is_array($directorySchoolSnapshot)) {
+if (is_array($directorySchoolSnapshot) || is_array($directorySchoolFallback)) {
     define('ESPORTS_DIRECTORY_SNAPSHOT_ONLY', true);
 }
 require_once __DIR__ . '/../../config.php';
@@ -136,7 +140,7 @@ try {
 
     $allSchools = is_array($directorySchoolSnapshot)
         ? $directorySchoolSnapshot['rows']
-        : registrationApiCacheGet('registration-schools-v4', 300);
+        : $directorySchoolFallback;
 
     if (!is_array($allSchools)) {
         $stmt = $pdo->query(
@@ -161,6 +165,10 @@ try {
         registrationApiCacheSet('registration-schools-v4', $allSchools);
     }
 
+    $allSchools=esportsDirectoryRegistrationSchools($allSchools);
+    if(($_GET['directory']??'')==='1'&&!$exact&&!$details){
+        registrationJsonResponse(['success'=>true,'source'=>is_array($directorySchoolSnapshot)?'snapshot':'fallback','generated_at'=>$directorySchoolSnapshot['generated_at']??null,'count'=>count($allSchools),'schools'=>$allSchools],200,120);
+    }
     $matches = [];
     foreach ($allSchools as $school) {
         $haystack = registrationUppercaseInput(

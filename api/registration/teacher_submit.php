@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../config.php';
+require_once __DIR__.'/../../includes/directory_snapshot.php';
 require_once __DIR__ . '/../../registration_contact_verification.php';
 require_once __DIR__ . '/lightweight_registration_common.php';
 
@@ -217,6 +218,7 @@ try {
         ]);
 
         $pdo->commit();
+        esportsDirectoryInvalidateForTable('teachers');
 
         $verifyUrl =
             registrationAppBaseUrl()

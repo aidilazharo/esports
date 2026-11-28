@@ -298,14 +298,11 @@
                 limit: '30',
             });
 
-            const data = await fetchJson(
-                `api/registration/schools.php?${params.toString()}`,
-                {
-                    headers: {'Accept': 'application/json'},
-                    cache: 'default',
-                    signal: referrerController.signal,
-                }
-            );
+            const signal=referrerController.signal;
+            let data;
+            try {data=await window.esportsRegistrationDirectory.search(q,Number(params.get('limit')),false);}
+            catch(_){data=await fetchJson(`api/registration/schools.php?${params.toString()}`,{headers:{Accept:'application/json'},cache:'default',signal});}
+            if(signal.aborted)return;
 
             const current = referrerSelect.value;
 

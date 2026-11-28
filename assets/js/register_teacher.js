@@ -251,17 +251,14 @@
 
             if (exact) {
                 params.set('exact', '1');
-                params.set('details', '1');
+                // Only school ID/code is needed on the teacher registration form.
             }
 
-            const data = await fetchJson(
-                `api/registration/schools.php?${params.toString()}`,
-                {
-                    headers: {'Accept': 'application/json'},
-                    cache: 'default',
-                    signal: schoolController.signal,
-                }
-            );
+            const signal=schoolController.signal;
+            let data;
+            try {data=await window.esportsRegistrationDirectory.search(q,Number(params.get('limit')),exact);}
+            catch(_){data=await fetchJson(`api/registration/schools.php?${params.toString()}`,{headers:{Accept:'application/json'},cache:'default',signal});}
+            if(signal.aborted)return;
 
             const schools =
                 Array.isArray(data.schools)

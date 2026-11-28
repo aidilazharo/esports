@@ -576,6 +576,7 @@ try {
         }
 
         $pdo->commit();
+        esportsDirectoryInvalidateForTable('students');
 
         registrationIdentityCacheInvalidate($identityNumber);
         registrationIdentityCacheInvalidate(

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../registration_api_cache.php';
 
 function adminCrudIdentifier(string $name): string
 {
@@ -193,6 +194,10 @@ function adminCrudHandle(PDO $pdo, array $config): void
         $stmt = $pdo->prepare($sql);
         $stmt->execute(array_values($data));
 
+        esportsDirectoryInvalidateForTable($table);
+
+        if($table==='schools'){try{registrationSchoolCacheInvalidate();}catch(Throwable $e){error_log('School lookup invalidation failed.');}}
+
         setFlash('success', ($config['singular'] ?? 'Record') . ' created successfully.');
         redirect($page);
     }
@@ -234,6 +239,10 @@ function adminCrudHandle(PDO $pdo, array $config): void
         $stmt = $pdo->prepare($sql);
         $stmt->execute(array_merge(array_values($data), $whereParams));
 
+        esportsDirectoryInvalidateForTable($table);
+
+        if($table==='schools'){try{registrationSchoolCacheInvalidate();}catch(Throwable $e){error_log('School lookup invalidation failed.');}}
+
         setFlash('success', ($config['singular'] ?? 'Record') . ' updated successfully.');
         redirect($page);
     }
@@ -259,6 +268,8 @@ function adminCrudHandle(PDO $pdo, array $config): void
         try {
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
+            esportsDirectoryInvalidateForTable($table);
+            if($table==='schools'){try{registrationSchoolCacheInvalidate();}catch(Throwable $e){error_log('School lookup invalidation failed.');}}
             setFlash('success', ($config['singular'] ?? 'Record') . ' deleted successfully.');
         } catch (PDOException $e) {
             error_log('Admin CRUD delete failed: ' . $e->getMessage());
@@ -366,6 +377,9 @@ function adminCrudPage(PDO $pdo, array $config): void
 
     portalPageStart('admin', (string)$config['key'], (string)$config['title']);
     ?>
+    <?php if(in_array($config['key'],['schools','students','teachers'],true)): ?>
+    <div class="mb-3" data-mobile-icon-links="off"><a class="btn btn-outline-primary btn-sm" href="/directory-search.php?type=<?=e((string)$config['key'])?>"><i class="bi bi-search" aria-hidden="true"></i> Quick directory search</a></div>
+    <?php endif; ?>
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.3/css/dataTables.bootstrap5.min.css">
 
     <?php if (!$tableReady): ?>
