@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/student_payment_eligibility.php';
 
 /*
  * Simplified student membership:
@@ -161,6 +162,10 @@ function createStudentAnnualMembershipCheckoutSession(PDO $pdo, array $student):
     $studentId = (int) ($student['id'] ?? 0);
     if ($studentId <= 0) {
         throw new RuntimeException('Invalid student selected.');
+    }
+    $eligibility=studentPaymentEligibility($pdo,$studentId);
+    if(!$eligibility['allowed']){
+        throw new RuntimeException('Payment opens when the school reaches 30 registered students. No payment is required now.');
     }
 
     $parameters = [

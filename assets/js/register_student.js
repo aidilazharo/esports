@@ -911,7 +911,7 @@
         couponValidationStatus.textContent =
             couponCode.value
                 ? 'COUPON NOT VALIDATED YET. CLICK VALIDATE.'
-                : 'VALID COUPON = RM0 PAYMENT + 1-YEAR MEMBERSHIP. LEAVE BLANK FOR RM100 PAYMENT.';
+                : 'VALID COUPON = RM0 PAYMENT + 1-YEAR MEMBERSHIP. LEAVE BLANK TO REGISTER NOW AND PAY AFTER YOUR SCHOOL REACHES 30 REGISTERED STUDENTS.';
 
         couponValidationStatus.className =
             'form-text text-secondary';
@@ -919,7 +919,7 @@
         registerSubmitText.textContent =
             couponCode.value
                 ? 'Register & Redeem 1-Year Coupon'
-                : 'Register & Continue to Payment';
+                : 'Complete Registration';
     });
 
     validateCouponButton.addEventListener(
@@ -1060,7 +1060,7 @@
                 + (
                     couponCode.value.trim()
                         ? 'Register & Redeem 1-Year Coupon'
-                        : 'Register & Continue to Payment'
+                        : 'Complete Registration'
                 )
                 + '</span>';
 

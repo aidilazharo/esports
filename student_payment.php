@@ -1,5 +1,7 @@
 <?php
 require_once 'stripe_helpers.php';
+require_once __DIR__.'/includes/role_auth.php';
+require_once __DIR__.'/includes/portal_layout.php';
 
 $studentId = (int) ($_GET['student_id'] ?? $_POST['student_id'] ?? 0);
 
@@ -17,6 +19,12 @@ $stmt = $pdo->prepare(
 );
 $stmt->execute([$studentId]);
 $student = $stmt->fetch();
+$paymentRole=portalAuthCurrentRole();
+if($paymentRole==='parent'){
+    $ownership=$pdo->prepare('SELECT 1 FROM student_guardians WHERE guardian_id=? AND student_id=? LIMIT 1');
+    $ownership->execute([(int)($_SESSION['parent_id']??0),$studentId]);
+    if(!$ownership->fetchColumn()){http_response_code(403);exit('Student membership is not available.');}
+}
 
 if (!$student) {
     http_response_code(404);
@@ -76,6 +84,9 @@ $lastAnnualPaymentLabel = $lastAnnualPaymentAt
     : null;
 
 $errors = [];
+$eligibility=null;
+try{$eligibility=studentPaymentEligibility($pdo,$studentId);}catch(Throwable $e){error_log('Membership eligibility unavailable: '.$e->getMessage());}
+$paymentAllowed=$eligibility!==null && $eligibility['allowed'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
@@ -99,7 +110,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Student Membership';
-require 'includes/header.php';
+if($paymentRole==='parent')portalPageStart('parent','payments',$pageTitle);
+else require 'includes/header.php';
 ?>
 <div class="row justify-content-center">
     <div class="col-xl-8">
@@ -172,7 +184,16 @@ require 'includes/header.php';
                             </div>
                         </div>
 
-                        <?php if ($isActive): ?>
+                        <?php if (!$paymentAllowed): ?>
+                            <div class="alert alert-info text-start" role="status">
+                                <div class="fw-semibold">Registration completed — payment not required yet</div>
+                                <?php if($eligibility!==null): ?>
+                                    <div class="d-flex justify-content-between gap-2 mt-2"><span>School registration target</span><strong><?= (int)$eligibility['registered'] ?> / <?= (int)$eligibility['required'] ?></strong></div>
+                                    <div class="progress my-2" role="progressbar" aria-label="School registration progress" aria-valuemin="0" aria-valuemax="<?= (int)$eligibility['required'] ?>" aria-valuenow="<?= min($eligibility['registered'],$eligibility['required']) ?>"><div class="progress-bar" style="width:<?= min(100,100*$eligibility['registered']/$eligibility['required']) ?>%"></div></div>
+                                    <?= (int)$eligibility['remaining'] ?> more registered students are needed. Return to this page once your school reaches the target.
+                                <?php else: ?>School registration progress is temporarily unavailable. Please try again later.<?php endif; ?>
+                            </div>
+                        <?php elseif ($isActive): ?>
                             <div class="alert alert-success text-start">
                                 <div class="fw-semibold">
                                     <i class="bi bi-check-circle-fill me-2"></i>Membership Active
@@ -198,6 +219,7 @@ require 'includes/header.php';
                             </div>
                         <?php endif; ?>
 
+                        <?php if($paymentAllowed): ?>
                         <form method="post">
                             <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                             <input type="hidden" name="student_id" value="<?= (int) $student['id'] ?>">
@@ -210,7 +232,8 @@ require 'includes/header.php';
                                     : ($isActive ? 'Extend 1 Year — RM100' : 'Pay RM100 — 1 Year Membership') ?>
                             </button>
                         </form>
-
+                        <?php endif; ?>
+                        <?php if(!$paymentAllowed): ?><a class="btn btn-outline-primary" href="<?= $paymentRole==='parent'?'/parent/children.php':'/index.php' ?>">Done</a><?php endif; ?>
                         <p class="small text-secondary mt-3 mb-0">
                             FPX and GrabPay must be enabled in Stripe and are displayed only when eligible.
                         </p>
@@ -247,4 +270,4 @@ require 'includes/header.php';
         </div>
     </div>
 </div>
-<?php require 'includes/footer.php'; ?>
+<?php if($paymentRole==='parent')portalPageEnd();else require 'includes/footer.php'; ?>

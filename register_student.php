@@ -48,7 +48,7 @@ require 'includes/header.php';
                         class="btn btn-success"
                         href="student_payment.php?student_id=<?= (int)$verificationView['student_id'] ?>"
                     >
-                        <i class="bi bi-credit-card me-2"></i>Continue to RM100 Membership
+                        <i class="bi bi-credit-card me-2"></i>View Membership &amp; Payment Status
                     </a>
                 <?php else: ?>
                     <a class="btn btn-outline-primary" href="register_student.php">
@@ -115,13 +115,13 @@ require 'includes/header.php';
                     <div>
                         <h1 class="h3 mb-1">Student Registration</h1>
                         <p class="text-secondary mb-0">
-                            RM100 payment or valid coupon · membership valid for 1 year
+                            Register now without upfront payment. RM100 annual membership payment opens when your school reaches 30 registered students.
                         </p>
                     </div>
 
                     <div class="text-lg-end">
                         <span class="badge text-bg-primary fs-6">
-                            RM100 / 1 Year · Coupon Accepted
+                            Register First · Pay Later
                         </span>
                     </div>
                 </div>
@@ -395,7 +395,8 @@ require 'includes/header.php';
                     <div class="registration-section membership-section">
                         <div class="row g-2 g-lg-3 align-items-stretch">
                             <div class="col-12">
-                                <h2 class="h5 section-title">Membership & Consent</h2>
+                                <h2 class="h5 section-title">Membership &amp; Consent</h2>
+                                <div class="alert alert-info mb-2" role="note"><strong>No upfront payment.</strong> Register first. The RM100 annual payment becomes available when your school has at least 30 registered students. Valid coupons can still activate one year of membership immediately.</div>
                             </div>
 
                             <div class="col-lg-6">
@@ -422,7 +423,7 @@ require 'includes/header.php';
                                 </div>
                                 <div class="form-text" id="couponValidationStatus">
                                     VALID COUPON = RM0 PAYMENT + 1-YEAR MEMBERSHIP.
-                                    LEAVE BLANK FOR RM100 PAYMENT.
+                                    LEAVE BLANK TO REGISTER NOW AND PAY AFTER YOUR SCHOOL REACHES 30 REGISTERED STUDENTS.
                                 </div>
                             </div>
 
@@ -464,7 +465,7 @@ require 'includes/header.php';
                                 >
                                     <i class="bi bi-check2-circle me-2"></i>
                                     <span id="registerSubmitText">
-                                        Register & Continue to Payment
+                                        Complete Registration
                                     </span>
                                 </button>
                             </div>

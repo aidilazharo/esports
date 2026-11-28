@@ -177,7 +177,7 @@ try {
                     'info',
                     'Student '
                     . $studentNumber
-                    . ' is already registered and payment is still pending.'
+                    . ' is already registered. Check the school registration target and membership payment status.'
                 );
 
                 studentRegistrationJson([
@@ -629,7 +629,7 @@ try {
                     : 'warning',
                 'Student '
                 . $studentNumber
-                . ' registered successfully. Verify the parent / guardian email using the link sent after registration.'
+                . ' registered successfully. No upfront payment is required. Payment opens after your school reaches 30 registered students. Verify the parent / guardian email using the link sent after registration.'
             );
         }
 

@@ -395,11 +395,11 @@ function buildInvitationEmail(
     $encodedCode = rawurlencode($schoolCode);
 
     $downloadUrl = APP_URL . '/download?code=' . $encodedCode;
-    $registerUrl = APP_URL . '/register_school?code=' . $encodedCode;
-    $teacherUrl = APP_URL . '/register_teacher?code=' . $encodedCode;
-    $studentUrl = APP_URL . '/register_student?code=' . $encodedCode;
-    $learningUrl = APP_URL . '/learning_modules';
-    $eventsUrl = APP_URL . '/events-competitions';
+    $registerUrl = APP_URL . '/register_school.php?code=' . $encodedCode;
+    $teacherUrl = APP_URL . '/register_teacher.php?code=' . $encodedCode;
+    $studentUrl = APP_URL . '/register_student.php?code=' . $encodedCode;
+    $learningUrl = APP_URL . '/learning_modules.php';
+    $eventsUrl = APP_URL . '/events-competitions.php';
     $websiteUrl = APP_URL;
     $whatsappUrl = 'https://chat.whatsapp.com/HmWZ6ETeYYMHYmEX2V3qH9';
 
@@ -427,7 +427,7 @@ function buildInvitationEmail(
     $safeUnsubscribeUrl = h($unsubscribeUrl);
     $safeReference = h($reference);
 
-    $subject = '[KEMASKINI] Jemputan Penyertaan Program Pembangunan Bakat STEM dan Sukan Elektronik - ' . $schoolName;
+    $subject = 'Bina Bakat Digital dan Perkukuh Kemudahan STEM di ' . $schoolName . ' — Daftar Dahulu, Bayar Kemudian';
     $safeSubject = h($subject);
 
     $html = <<<HTML
@@ -503,135 +503,35 @@ function buildInvitationEmail(
         Tuan/Puan Pengetua / Guru Besar,
     </p>
 
-    <h1 style="font-size:17px;line-height:1.35;margin:0 0 16px 0;color:#111827;text-decoration:underline;text-underline-offset:3px;">
-        [KEMASKINI] JEMPUTAN PENYERTAAN PROGRAM PEMBANGUNAN BAKAT STEM DAN SUKAN ELEKTRONIK
-    </h1>
-
-    <p style="text-align:justify;margin:0 0 12px 0;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
-
-    <p style="text-align:justify;margin:0 0 12px 0;">
-        Pihak <strong>METADATA BERHAD (1573083-A)</strong> dengan sukacitanya menjemput
-        <strong>{$safeSchoolName}</strong> untuk menyertai <strong>Program Pembangunan Bakat STEM dan Sukan Elektronik</strong>,
-        yang bertujuan memberi pendedahan serta membangunkan bakat pelajar dalam bidang teknologi dan kemahiran masa hadapan.
-    </p>
-
-    <p style="text-align:justify;margin:0 0 12px 0;">
-        Program latihan, pembangunan bakat dan pertandingan dilaksanakan dengan memberi fokus kepada bidang
-        <strong>STEM, TVET, kecerdasan buatan (AI), simulasi, pembangunan permainan, inovasi digital dan sukan elektronik</strong>.
-    </p>
-
-    <p style="text-align:justify;margin:0 0 14px 0;">
-        Untuk makluman, <strong>Jabatan Pendidikan Negeri Pahang (JPN Pahang)</strong> telah memberikan kebenaran serta
-        tiada halangan terhadap penyertaan dan penglibatan murid dalam program ini. Pejabat-Pejabat Pendidikan Daerah Pahang
-        telah juga dimaklumkan berkenaan program ini. <strong>Surat kebenaran JPN Pahang dilampirkan bersama e-mel ini.</strong>
-    </p>
-
-    <div style="margin:10px 0 16px 0;text-align:center;">
-        <img
-            src="data:image/png;base64,{$equipmentPreviewBase64}"
-            alt="PlayStation dan Stesen Kerja Komputer"
-            width="260"
-            style="display:inline-block;width:260px;max-width:100%;height:auto;border:0;background-color:#ffffff;"
-        >
+    <div style="background:#0d6efd;color:#ffffff;padding:20px;border-radius:10px;margin:0 0 18px;">
+        <div style="font-size:12px;font-weight:bold;letter-spacing:.5px;">STEM · TVET · AI · SUKAN ELEKTRONIK</div>
+        <h1 style="font-size:22px;line-height:1.3;margin:8px 0;">Bersama membina generasi pencipta teknologi</h1>
+        <p style="margin:0;font-size:14px;">Peluang memperkasa murid, guru dan kemudahan pembelajaran di {$safeSchoolName}.</p>
     </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Kemudahan dan Manfaat Kepada Sekolah</strong></p>
-        <p style="text-align:justify;margin:0 0 10px 0;">
-            Sekolah-sekolah yang memenuhi syarat penyertaan berpeluang menerima kemudahan berikut bagi menyokong aktiviti program:
-        </p>
-
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;margin-bottom:10px;">
-            <tr>
-                <td valign="top" style="width:50%;padding:10px;border:1px solid #e5e7eb;background:#f8fafc;">
-                    <strong>30 peserta berdaftar</strong><br>
-                    <span style="font-size:12px;color:#6b7280;">1 set diberikan setiap tahun</span>
-                    <ul style="margin:8px 0 0 18px;padding:0;">
-                        <li>1 unit PlayStation 5 (PS5)</li>
-                        <li>2 unit alat kawalan permainan</li>
-                        <li>1 unit TV LCD 43 inci</li>
-                    </ul>
-                </td>
-                <td valign="top" style="width:50%;padding:10px;border:1px solid #e5e7eb;background:#f8fafc;">
-                    <strong>100 peserta berdaftar</strong><br>
-                    <span style="font-size:12px;color:#6b7280;">1 set diberikan setiap tahun</span>
-                    <ul style="margin:8px 0 0 18px;padding:0;">
-                        <li>Semua kemudahan bagi 30 peserta; dan</li>
-                        <li>1 unit Stesen Kerja Komputer Berprestasi Tinggi</li>
-                        <li>1 unit Monitor Komputer 32 inci</li>
-                    </ul>
-                </td>
-            </tr>
-        </table>
-
-        <p style="text-align:justify;margin:0;">
-            Stesen kerja komputer boleh digunakan bagi aktiviti AI, pembangunan permainan, simulasi,
-            pengaturcaraan, grafik digital dan latihan teknologi.
-        </p>
+    <p style="margin:0 0 12px;">Bayangkan murid bukan sekadar menggunakan teknologi, malah berpeluang mencipta, menyelesaikan masalah, bekerjasama dan membina keyakinan melalui aktiviti pembelajaran yang menyeronokkan.</p>
+    <p style="margin:0 0 14px;"><strong>Metadata Berhad (1573083-A)</strong> menjemput <strong>{$safeSchoolName}</strong> menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik, satu inisiatif untuk membantu sekolah memperluas peluang pembelajaran digital secara berstruktur.</p>
+    <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Apa manfaat kepada sekolah?</h2>
+    <ul style="padding-left:20px;margin:0 0 14px;">
+        <li><strong>Murid:</strong> meneroka STEM, TVET, AI, simulasi, pembangunan permainan dan sukan elektronik sambil membina kemahiran insaniah.</li>
+        <li><strong>Guru:</strong> sokongan dalam penyelarasan aktiviti serta peluang membangunkan kemahiran kejurulatihan, tanpa yuran penyertaan guru pasukan.</li>
+        <li><strong>Sekolah:</strong> peluang memperkukuh aktiviti kokurikulum dan kemudahan teknologi melalui pencapaian penyertaan yang layak.</li>
+        <li><strong>Pengiktirafan:</strong> peluang penyertaan dalam pertandingan dan sijil tertakluk kepada syarat serta penyempurnaan modul program.</li>
+    </ul>
+    <div style="text-align:center;margin:12px 0;">
+        <img src="data:image/png;base64,{$equipmentPreviewBase64}" alt="Ilustrasi kemudahan teknologi" width="260" style="width:260px;max-width:100%;height:auto;border:0;">
     </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Insentif Rujukan Sekolah untuk Sekolah Kekurangan Murid / Luar Bandar</strong></p>
-        <p style="text-align:justify;margin:0;">
-            Sekolah kekurangan murid atau luar bandar juga berpeluang menyertai program ini dengan mempunyai
-            minimum <strong>5 peserta berdaftar</strong> dan menjadi rujukan untuk <strong>2 buah sekolah lain</strong> menyertai program ini.
-            Setiap sekolah rujukan yang diperkenalkan perlu mencapai sekurang-kurangnya <strong>30 peserta berdaftar</strong>.
-        </p>
+    <div style="padding:15px;background:#eef5ff;border:1px solid #cfe2ff;border-radius:8px;margin:16px 0;">
+        <h2 style="font-size:17px;margin:0 0 8px;color:#084298;">Daftar dahulu, bayar kemudian</h2>
+        <p style="margin:0 0 8px;">Murid boleh mendaftar <strong>tanpa bayaran pendahuluan</strong>. Bayaran keahlian tahunan RM100 seorang hanya dibuka apabila sekolah mencapai sekurang-kurangnya <strong>30 murid berdaftar</strong>. Kupon sah boleh digunakan mengikut terma program.</p>
+        <p style="margin:0;">Keahlian setahun diaktifkan melalui bayaran sah atau penebusan kupon. Kelayakan peralatan, termasuk TV, aksesori dan PS5, dikira mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta tertakluk kepada syarat program.</p>
     </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Yuran Penyertaan dan Sijil</strong></p>
-        <p style="text-align:justify;margin:0 0 8px 0;">
-            Yuran penyertaan adalah <strong>sekali sahaja RM100</strong>, bersamaan kira-kira
-            <strong>RM8.30 sebulan</strong> untuk program selama setahun. <strong>Tiada yuran dikenakan untuk Guru Pasukan.</strong>
-        </p>
-        <ul style="margin:0 0 8px 18px;padding:0;">
-            <li>Peserta akan menerima Sijil STEM dan Atlet Sukan Elektronik.</li>
-            <li>Guru akan menerima Sijil STEM dan Kejurulatihan Sukan Elektronik.</li>
-        </ul>
-        <p style="text-align:justify;margin:0;">
-            Peserta dan Guru perlu melengkapkan <strong>20 Modul Latihan dan Pertandingan</strong> yang telah ditetapkan.
-            Penyertaan pelajar adalah secara sukarela serta tertakluk kepada kelulusan pihak sekolah dan kebenaran ibu bapa/penjaga.
-        </p>
-    </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Pertandingan dan Hadiah Kemenangan</strong></p>
-        <p style="text-align:justify;margin:0;">
-            Pertandingan tempatan dan antarabangsa yang disertai adalah secara <strong>dalam talian sahaja</strong>.
-            <strong>Hadiah kemenangan adalah 100% milik pihak sekolah.</strong>
-        </p>
-    </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Tatacara Penyertaan</strong></p>
-        <p style="text-align:justify;margin:0 0 10px 0;">
-            Untuk pendaftaran dan maklumat program, sila layari laman web:
-            <a href="{$safeWebsiteUrl}" style="color:#0d6efd;text-decoration:none;">{$safeWebsiteUrl}</a>
-        </p>
-        <p style="text-align:justify;margin:0;">
-            Pihak Metadata akan mengadakan lawatan ke sekolah bagi tujuan penyelarasan program dan penghantaran peralatan
-            setelah jumlah pendaftaran peserta mencapai sekurang-kurangnya <strong>10 orang</strong>.
-            Baki pendaftaran <strong>20 peserta</strong> boleh dibuat sepanjang tahun.
-        </p>
-    </div>
-
-    <div style="margin:18px 0;">
-        <p style="margin:0 0 8px 0;font-size:15px;"><strong>Maklumat Lanjut</strong></p>
-        <p style="text-align:justify;margin:0;">
-            Sekiranya terdapat sebarang pertanyaan, pihak sekolah boleh menghubungi kami melalui talian atau WhatsApp
-            <strong>09-5818322</strong>.
-        </p>
-    </div>
-
-    <p style="text-align:justify;margin:0 0 12px 0;">
-        Kami amat mengalu-alukan penyertaan <strong>{$safeSchoolName}</strong> dan berharap program ini dapat membuka
-        lebih banyak peluang kepada pelajar untuk meneroka bidang STEM dan Sukan Elektronik, di samping membangunkan
-        kemahiran teknologi yang relevan dengan keperluan industri masa hadapan.
-    </p>
-
-    <p style="text-align:justify;margin:0 0 18px 0;">Kerjasama dan pertimbangan pihak tuan/puan amat dihargai.</p>
-    <p style="margin:0 0 6px 0;">Sekian, terima kasih.</p>
+    <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Mulakan dengan langkah mudah</h2>
+    <ol style="padding-left:20px;margin:0 0 14px;"><li>Daftarkan sekolah dan lantik guru penyelaras.</li><li>Jemput murid mendaftar secara sukarela dengan kebenaran ibu bapa atau penjaga.</li><li>Pantau pencapaian pendaftaran dan kelayakan program melalui portal sekolah.</li></ol>
+    <p style="text-align:center;margin:20px 0;"><a href="{$safeRegisterUrl}" style="display:inline-block;background:#0d6efd;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Daftar Sekolah</a></p>
+    <p style="text-align:center;margin:0 0 16px;"><a href="{$safeTeacherUrl}">Daftar Guru</a> &nbsp;·&nbsp; <a href="{$safeStudentUrl}">Daftar Murid</a> &nbsp;·&nbsp; <a href="{$safeWebsiteUrl}">Maklumat Program</a></p>
+    <p style="font-size:13px;margin:0 0 14px;">Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
+    <p style="margin:0 0 14px;">Kami ingin bekerjasama dengan pihak tuan/puan untuk membuka lebih banyak peluang kepada murid dan memperkukuh ekosistem pembelajaran sekolah. Hubungi kami di <strong>09-5818322</strong> untuk maklumat lanjut.</p>
+    <p style="margin:0 0 6px;">Sekian, terima kasih.</p>
 
     <img src="data:image/png;base64,{$signatureBase64}" alt="Tandatangan" width="108" style="display:block;width:108px;max-width:100%;height:auto;border:0;background-color:transparent;margin:8px 0 4px 0;">
 
@@ -662,62 +562,29 @@ Rujukan: {$reference}
 
 Tuan/Puan Pengetua / Guru Besar,
 
-[KEMASKINI] JEMPUTAN PENYERTAAN PROGRAM PEMBANGUNAN BAKAT STEM DAN SUKAN ELEKTRONIK
+BERSAMA MEMBINA GENERASI PENCIPTA TEKNOLOGI DI {$schoolName}
 
-Dengan segala hormatnya perkara di atas adalah dirujuk.
+Metadata Berhad (1573083-A) menjemput sekolah tuan/puan menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik untuk membantu murid membina kemahiran teknologi, menyelesaikan masalah, bekerjasama dan meningkatkan keyakinan.
 
-Pihak METADATA BERHAD (1573083-A) dengan sukacitanya menjemput {$schoolName} untuk menyertai Program Pembangunan Bakat STEM dan Sukan Elektronik, yang bertujuan memberi pendedahan serta membangunkan bakat pelajar dalam bidang teknologi dan kemahiran masa hadapan.
+MANFAAT KEPADA SEKOLAH
+- Murid: pembelajaran STEM, TVET, AI, simulasi, pembangunan permainan dan sukan elektronik.
+- Guru: peluang membangunkan kemahiran kejurulatihan dan menyelaras aktiviti, tanpa yuran penyertaan guru pasukan.
+- Sekolah: peluang memperkukuh kokurikulum dan kemudahan teknologi melalui pencapaian penyertaan yang layak.
+- Pengiktirafan: peluang pertandingan dan sijil tertakluk kepada syarat serta penyempurnaan modul.
 
-Program latihan, pembangunan bakat dan pertandingan dilaksanakan dengan memberi fokus kepada bidang STEM, TVET, kecerdasan buatan (AI), simulasi, pembangunan permainan, inovasi digital dan sukan elektronik.
+DAFTAR DAHULU, BAYAR KEMUDIAN
+Murid boleh mendaftar tanpa bayaran pendahuluan. Bayaran keahlian tahunan RM100 seorang hanya dibuka apabila sekolah mencapai sekurang-kurangnya 30 murid berdaftar. Kupon sah boleh digunakan mengikut terma program. Keahlian setahun diaktifkan melalui bayaran sah atau penebusan kupon.
+Kelayakan peralatan termasuk TV, aksesori dan PS5 dikira mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta tertakluk kepada syarat program.
 
-Untuk makluman, Jabatan Pendidikan Negeri Pahang (JPN Pahang) telah memberikan kebenaran serta tiada halangan terhadap penyertaan dan penglibatan murid dalam program ini. Pejabat-Pejabat Pendidikan Daerah Pahang telah juga dimaklumkan berkenaan program ini. Surat kebenaran JPN Pahang dilampirkan bersama e-mel ini.
+MULAKAN DENGAN LANGKAH MUDAH
+1. Daftar sekolah: {$registerUrl}
+2. Daftar guru penyelaras: {$teacherUrl}
+3. Daftar murid secara sukarela dengan kebenaran ibu bapa atau penjaga: {$studentUrl}
+4. Pantau pencapaian melalui portal sekolah: {$websiteUrl}
 
-KEMUDAHAN DAN MANFAAT KEPADA SEKOLAH
+Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.
 
-30 peserta berdaftar (1 set diberikan setiap tahun):
-- 1 unit PlayStation 5 (PS5)
-- 2 unit alat kawalan permainan
-- 1 unit TV LCD 43 inci
-
-100 peserta berdaftar (1 set diberikan setiap tahun):
-- Semua kemudahan bagi 30 peserta
-- 1 unit Stesen Kerja Komputer Berprestasi Tinggi
-- 1 unit Monitor Komputer 32 inci
-
-Stesen kerja komputer boleh digunakan bagi aktiviti AI, pembangunan permainan, simulasi, pengaturcaraan, grafik digital dan latihan teknologi.
-
-INSENTIF RUJUKAN SEKOLAH UNTUK SEKOLAH KEKURANGAN MURID / LUAR BANDAR
-
-Sekolah kekurangan murid atau luar bandar juga berpeluang menyertai program ini dengan mempunyai minimum 5 peserta berdaftar dan menjadi rujukan untuk 2 buah sekolah lain menyertai program ini. Setiap sekolah rujukan yang diperkenalkan perlu mencapai sekurang-kurangnya 30 peserta berdaftar.
-
-YURAN PENYERTAAN DAN SIJIL
-
-Yuran penyertaan adalah sekali sahaja RM100, bersamaan kira-kira RM8.30 sebulan untuk program selama setahun. Tiada yuran dikenakan untuk Guru Pasukan.
-
-- Peserta akan menerima Sijil STEM dan Atlet Sukan Elektronik.
-- Guru akan menerima Sijil STEM dan Kejurulatihan Sukan Elektronik.
-- Peserta dan Guru perlu melengkapkan 20 Modul Latihan dan Pertandingan yang telah ditetapkan.
-
-Penyertaan pelajar adalah secara sukarela serta tertakluk kepada kelulusan pihak sekolah dan kebenaran ibu bapa/penjaga.
-
-PERTANDINGAN DAN HADIAH KEMENANGAN
-
-Pertandingan tempatan dan antarabangsa yang disertai adalah secara dalam talian sahaja. Hadiah kemenangan adalah 100% milik pihak sekolah.
-
-TATACARA PENYERTAAN
-
-Untuk pendaftaran dan maklumat program, sila layari:
-{$websiteUrl}
-
-Pihak Metadata akan mengadakan lawatan ke sekolah bagi tujuan penyelarasan program dan penghantaran peralatan setelah jumlah pendaftaran peserta mencapai sekurang-kurangnya 10 orang. Baki pendaftaran 20 peserta boleh dibuat sepanjang tahun.
-
-MAKLUMAT LANJUT
-
-Sekiranya terdapat sebarang pertanyaan, pihak sekolah boleh menghubungi kami melalui talian atau WhatsApp 09-5818322.
-
-Kami amat mengalu-alukan penyertaan {$schoolName} dan berharap program ini dapat membuka lebih banyak peluang kepada pelajar untuk meneroka bidang STEM dan Sukan Elektronik, di samping membangunkan kemahiran teknologi yang relevan dengan keperluan industri masa hadapan.
-
-Kerjasama dan pertimbangan pihak tuan/puan amat dihargai.
+Mari bekerjasama untuk memperkukuh peluang pembelajaran murid. Hubungi 09-5818322 untuk maklumat lanjut.
 
 Sekian, terima kasih.
 
@@ -725,8 +592,8 @@ Ts. Muhamad Aidil Azhar Salim
 Ketua Pegawai Eksekutif
 Metadata Berhad
 
-Jika pihak tuan/puan tidak lagi ingin menerima e-mel daripada kami, sila gunakan pautan berikut:
-{$unsubscribeUrl}
+Berhenti menerima e-mel: {$unsubscribeUrl}
+
 TEXT;
 
     return [
