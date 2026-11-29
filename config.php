@@ -157,6 +157,10 @@ function releaseSessionLock(): void
     }
 }
 
+/* Prefer safe static public HTML before opening MySQL or running page queries. */
+require_once __DIR__.'/includes/public_html_cache.php';
+esportsPublicHtmlEarlyRedirect(__DIR__);
+
 /* Database */
 define('DB_HOST', envString('DB_HOST', 'localhost'));
 define('DB_NAME', envString('DB_NAME'));
