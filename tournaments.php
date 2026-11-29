@@ -64,7 +64,7 @@ $buildPageUrl = static function (int $targetPage): string {
         $query['page'] = $targetPage;
     }
 
-    return $query ? '?' . http_build_query($query) : 'tournaments.php';
+    return '/tournaments.php' . ($query ? '?' . http_build_query($query) : '');
 };
 
 require 'includes/header.php';
@@ -93,7 +93,7 @@ require 'includes/header.php';
 
 <div class="card content-card mb-4">
     <div class="card-body p-4">
-        <form method="get" class="row g-3 align-items-end">
+        <form method="get" action="/tournaments.php" class="row g-3 align-items-end">
             <div class="col-lg-5">
                 <label class="form-label">Search</label>
                 <input

@@ -32,6 +32,9 @@ try{
     checkHtmlCache(esportsPublicHtmlTarget($root,array_replace($server,['QUERY_STRING'=>'search=test']),[],'en')===null,'Query bypass');
     $config=file_get_contents(dirname(__DIR__).'/config.php');
     checkHtmlCache(strpos($config,'esportsPublicHtmlEarlyRedirect(__DIR__)')<strpos($config,'new PDO('),'Redirect before MySQL');
+    $tournaments=file_get_contents(dirname(__DIR__).'/tournaments.php');
+    checkHtmlCache(str_contains($tournaments,'action="/tournaments.php"'),'Static tournament filter posts to PHP');
+    checkHtmlCache(str_contains($tournaments,"return '/tournaments.php' ."),'Static tournament pagination points to PHP');
     echo "Public HTML cache checks passed.".PHP_EOL;
 }finally{
     foreach(glob($root.'/html/*')?:[] as $file)unlink($file);
