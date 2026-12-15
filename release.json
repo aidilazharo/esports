@@ -3,39 +3,40 @@
   "repository": "aidilazharo/esports",
   "branch": "main",
   "history_complete": true,
-  "scope": "main and tagged release history; generated ledger commits excluded",
+  "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
+  "total_commit_count": 81,
   "releases": [],
   "unreleased": {
-    "commit_count": 80,
+    "commit_count": 81,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
-        "date": "2026-11-22T06:22:08Z",
+        "date": "2026-11-22T14:22:08+08:00",
         "subject": "Initial commit"
       },
       {
         "sha": "022c989909f105a2976f6f870da2883a1ef1bfb8",
-        "date": "2026-11-22T06:44:48Z",
+        "date": "2026-11-22T14:44:48+08:00",
         "subject": "intial commit"
       },
       {
         "sha": "9151f6594ade99d09c68fe75dfabe08434d5eb33",
-        "date": "2026-11-22T07:42:49Z",
+        "date": "2026-11-22T15:42:49+08:00",
         "subject": "chore: untrack runtime html, download and uploads directories"
       },
       {
         "sha": "c222a627f818493f685738ed0cf64133092eb669",
-        "date": "2026-11-22T07:45:44Z",
+        "date": "2026-11-22T15:45:44+08:00",
         "subject": "chore: remove unused registration diagnostics and legacy script"
       },
       {
         "sha": "001cabd25b505cc2e97de55272ffb6bf82e08887",
-        "date": "2026-11-22T07:50:43Z",
+        "date": "2026-11-22T15:50:43+08:00",
         "subject": "feat: show website version and enable automatic patch bump [skip-version]"
       },
       {
         "sha": "3c9450822e5a0ad2f9cea50e99ed48f017bf7bd6",
-        "date": "2026-11-22T09:02:31Z",
+        "date": "2026-11-22T17:02:31+08:00",
         "subject": "feat: invalidate generated HTML cache on deployments and add PHP MySQL migrations"
       },
       {
@@ -45,7 +46,7 @@
       },
       {
         "sha": "a9833fb3f33638af4e407ed4cd220326e5b612c6",
-        "date": "2026-11-22T09:04:51Z",
+        "date": "2026-11-22T17:04:51+08:00",
         "subject": "docs: clarify HTML cache reset and persistent runtime folders"
       },
       {
@@ -55,7 +56,7 @@
       },
       {
         "sha": "b68d0b1f12238f255f437989c551c2a5eb6a607a",
-        "date": "2026-11-22T09:05:59Z",
+        "date": "2026-11-22T17:05:59+08:00",
         "subject": "fix: validate deployed VERSION and PHP migration filenames correctly"
       },
       {
@@ -65,7 +66,7 @@
       },
       {
         "sha": "3815dee211ec1cadafd92ff5fa91f305465fe7ad",
-        "date": "2026-11-22T09:21:43Z",
+        "date": "2026-11-22T17:21:43+08:00",
         "subject": "fix: switch all registration verification to email-only"
       },
       {
@@ -75,7 +76,7 @@
       },
       {
         "sha": "4dcc1e1ed5ee91f3fedc56b504223d67c7c89ce4",
-        "date": "2026-11-22T10:13:12Z",
+        "date": "2026-11-22T18:13:12+08:00",
         "subject": "fix: repair 404 public links while preserving Hostinger routing configuration"
       },
       {
@@ -85,7 +86,7 @@
       },
       {
         "sha": "72bd2ff9acb998f946cd0fda3d9572d22394ad68",
-        "date": "2026-11-22T10:22:02Z",
+        "date": "2026-11-22T18:22:02+08:00",
         "subject": "docs: require direct commits to main without branches or PRs"
       },
       {
@@ -95,7 +96,7 @@
       },
       {
         "sha": "c0d1809082fd0f5893dfb546cc814f98cef5fcde",
-        "date": "2026-11-22T10:43:14Z",
+        "date": "2026-11-22T18:43:14+08:00",
         "subject": "feat: blue mobile footer and secure nightly JSON directory snapshots"
       },
       {
@@ -105,7 +106,7 @@
       },
       {
         "sha": "8c38f007ada7beb0d2281c8d8fea25030c382926",
-        "date": "2026-11-22T11:11:24Z",
+        "date": "2026-11-22T19:11:24+08:00",
         "subject": "feat: import Malaysia school directory without sending Brevo emails"
       },
       {
@@ -115,7 +116,7 @@
       },
       {
         "sha": "16e82a2a6f972aabf477b2f6f557d2b824c06c4b",
-        "date": "2026-11-22T11:33:29Z",
+        "date": "2026-11-22T19:33:29+08:00",
         "subject": "feat: add Johor schools MySQL import with verified-source email addresses and suppression"
       },
       {
@@ -125,7 +126,7 @@
       },
       {
         "sha": "c3207394a408fa5b4806bc2841c6caaa8536d573",
-        "date": "2026-11-27T15:42:34Z",
+        "date": "2026-11-27T23:42:34+08:00",
         "subject": "Add shared four-language portal translation catalog and selector"
       },
       {
@@ -135,12 +136,12 @@
       },
       {
         "sha": "c47327ee2503b84cfe8a3e68bf39004467e251c3",
-        "date": "2026-11-27T15:42:54Z",
+        "date": "2026-11-27T23:42:54+08:00",
         "subject": "Add persistent language selection and reviewed interface text translations"
       },
       {
         "sha": "865ffce5dd8e2ed4c95a1aaa0cdcdb07f9781880",
-        "date": "2026-11-27T15:42:56Z",
+        "date": "2026-11-27T23:42:56+08:00",
         "subject": "Add persistent language selection and reviewed interface text translations"
       },
       {
@@ -155,7 +156,7 @@
       },
       {
         "sha": "33293bdb4161c7943735f4bc83af6a47752f3410",
-        "date": "2026-11-27T15:43:14Z",
+        "date": "2026-11-27T23:43:14+08:00",
         "subject": "Apply language selector to admin, school, teacher and parent layouts"
       },
       {
@@ -165,7 +166,7 @@
       },
       {
         "sha": "3d446ba41a8aac2d06f8525ecf0430b1155d3d90",
-        "date": "2026-11-27T15:43:24Z",
+        "date": "2026-11-27T23:43:24+08:00",
         "subject": "Add four-language selector to JPN portal layout"
       },
       {
@@ -175,7 +176,7 @@
       },
       {
         "sha": "9903d7e32cfce500bbb41266c9bf82e1275897f2",
-        "date": "2026-11-27T15:43:43Z",
+        "date": "2026-11-27T23:43:43+08:00",
         "subject": "Enable multi-language public navigation and bypass English HTML cache for translations"
       },
       {
@@ -185,7 +186,7 @@
       },
       {
         "sha": "c0360ec7a3d8a9c7cd012c54b4917d9567259d12",
-        "date": "2026-11-27T15:44:02Z",
+        "date": "2026-11-27T23:44:02+08:00",
         "subject": "Add regression checks for language cookies, labels and role navigation"
       },
       {
@@ -195,12 +196,12 @@
       },
       {
         "sha": "777bcec5571391bbc1443b85d3c171165fd05c88",
-        "date": "2026-11-27T15:44:28Z",
+        "date": "2026-11-27T23:44:28+08:00",
         "subject": "Translate public support footer using selected language"
       },
       {
         "sha": "d344ae219675602cf92fac385396e4d16ef14bea",
-        "date": "2026-11-27T15:44:31Z",
+        "date": "2026-11-27T23:44:31+08:00",
         "subject": "Run four-language portal regression test in PHP CI"
       },
       {
@@ -210,7 +211,7 @@
       },
       {
         "sha": "a43df8c59324eaeb3599d2b8d90081e3b6fe8d27",
-        "date": "2026-11-27T15:44:38Z",
+        "date": "2026-11-27T23:44:38+08:00",
         "subject": "Document supported Malaysian languages, cache handling and translation limitations"
       },
       {
@@ -225,7 +226,7 @@
       },
       {
         "sha": "f113dd899696475c800fa6813ef31d0de94dc5dc",
-        "date": "2026-11-27T15:45:11Z",
+        "date": "2026-11-27T23:45:11+08:00",
         "subject": "Reject protocol-relative return URLs in language selector"
       },
       {
@@ -235,7 +236,7 @@
       },
       {
         "sha": "17a60231a33e86eeb12a0ac1f49e789721de3156",
-        "date": "2026-11-28T05:58:53Z",
+        "date": "2026-11-28T13:58:53+08:00",
         "subject": "Add complete reviewed translations for programme page and video gallery"
       },
       {
@@ -245,17 +246,17 @@
       },
       {
         "sha": "4fadfeebb4c2d54535de1f26b458944940ef038a",
-        "date": "2026-11-28T05:59:33Z",
+        "date": "2026-11-28T13:59:33+08:00",
         "subject": "Load reviewed programme translations in shared catalog"
       },
       {
         "sha": "c60a42dec44e23323a4393901497f3638b5ab4a9",
-        "date": "2026-11-28T05:59:36Z",
+        "date": "2026-11-28T13:59:36+08:00",
         "subject": "Render programme content, FAQ and table controls in selected language"
       },
       {
         "sha": "acabf9de036e011d37c6de6b33a45caae2eaebed",
-        "date": "2026-11-28T05:59:39Z",
+        "date": "2026-11-28T13:59:39+08:00",
         "subject": "Translate shared video gallery and preserve video titles"
       },
       {
@@ -265,7 +266,7 @@
       },
       {
         "sha": "78169f680a90261199b44e2ece18cb84a7b8e402",
-        "date": "2026-11-28T05:59:41Z",
+        "date": "2026-11-28T13:59:41+08:00",
         "subject": "Add regression tests for programme and video translations"
       },
       {
@@ -280,7 +281,7 @@
       },
       {
         "sha": "717ea727401c50f1d43c0b5b1bcc79accdb6d2b6",
-        "date": "2026-11-28T06:00:13Z",
+        "date": "2026-11-28T14:00:13+08:00",
         "subject": "Verify actual rendered programme hero and gallery in every locale"
       },
       {
@@ -290,7 +291,7 @@
       },
       {
         "sha": "13db9137aca4f60e6e384b4f808f6efd3cedc8b8",
-        "date": "2026-11-28T19:56:25Z",
+        "date": "2026-11-29T03:56:25+08:00",
         "subject": "fix: correct school entitlements and secure people forms; start shared portal redesign"
       },
       {
@@ -300,7 +301,7 @@
       },
       {
         "sha": "2a2a68d224dbd156c9e3496cca395b4901c78872",
-        "date": "2026-11-28T20:12:01Z",
+        "date": "2026-11-29T04:12:01+08:00",
         "subject": "feat: add school equipment timeline and improve navigation, attendance and participation workflows"
       },
       {
@@ -310,7 +311,7 @@
       },
       {
         "sha": "255e3ef0d44da5df8111e98b1d58b23ca9c092d8",
-        "date": "2026-11-28T20:36:40Z",
+        "date": "2026-11-29T04:36:40+08:00",
         "subject": "fix: use exclusive responsive navigation and faded mobile hero background"
       },
       {
@@ -320,7 +321,7 @@
       },
       {
         "sha": "2361cf64090a117673e4332e8bd00a5433fe0452",
-        "date": "2026-11-28T20:39:00Z",
+        "date": "2026-11-29T04:39:00+08:00",
         "subject": "fix: show complete mobile hero artwork without cropping"
       },
       {
@@ -330,7 +331,7 @@
       },
       {
         "sha": "6101f268b95fc3a96c1b7b3b2f728d0d1d1d7cbd",
-        "date": "2026-11-28T21:08:38Z",
+        "date": "2026-11-29T05:08:38+08:00",
         "subject": "data: add nationwide school directory SQL with email suppression and cache review"
       },
       {
@@ -340,7 +341,7 @@
       },
       {
         "sha": "13808cacbad282643c1e8d8c84b2c99d9c8d16a5",
-        "date": "2026-11-28T22:31:40Z",
+        "date": "2026-11-29T06:31:40+08:00",
         "subject": "feat: promote school benefits and defer initial membership payment until 30 registrations"
       },
       {
@@ -350,7 +351,7 @@
       },
       {
         "sha": "9c9d1dba9d3481768f79b9009b7eb5561432139a",
-        "date": "2026-11-28T22:33:47Z",
+        "date": "2026-11-29T06:33:47+08:00",
         "subject": "feat: use JSON directory for registration school searches and scoped member lookups"
       },
       {
@@ -360,7 +361,7 @@
       },
       {
         "sha": "ad5df572d87703ade6b3df975aedbebcdacdbff6",
-        "date": "2026-11-28T22:37:13Z",
+        "date": "2026-11-29T06:37:13+08:00",
         "subject": "feat: refocus school invitations on STEM eSports participation and QR contact links"
       },
       {
@@ -370,7 +371,7 @@
       },
       {
         "sha": "4e0b8eda63475613b66711391590f538c34fe135",
-        "date": "2026-11-29T04:15:07Z",
+        "date": "2026-11-29T12:15:07+08:00",
         "subject": "perf: redirect public requests to safe HTML snapshots before MySQL"
       },
       {
@@ -380,7 +381,7 @@
       },
       {
         "sha": "a05dd4f71b4571142071c92680bbd00e1e42a376",
-        "date": "2026-11-29T04:15:46Z",
+        "date": "2026-11-29T12:15:46+08:00",
         "subject": "fix: keep tournament filters and pagination functional from HTML cache"
       },
       {
@@ -390,7 +391,7 @@
       },
       {
         "sha": "c8420097dba9fc631977521cacede379f4f4ad1d",
-        "date": "2026-12-05T08:21:03Z",
+        "date": "2026-12-05T16:21:03+08:00",
         "subject": "Add local PHP server runner and protected development router"
       },
       {
@@ -400,13 +401,18 @@
       },
       {
         "sha": "5e3ddd03f2853ebceb31431b1d933a1a83705830",
-        "date": "2026-12-05T15:24:19Z",
+        "date": "2026-12-05T23:24:19+08:00",
         "subject": "Add source-only implementation and verification backlog"
       },
       {
         "sha": "5a2fa87bca8655b1558f38ac61d44bf272719a23",
         "date": "2026-12-05T15:24:27Z",
         "subject": "chore: bump website version to v0.0.37 [skip-version]"
+      },
+      {
+        "sha": "35620e70d225c4573ce9f3a8c93398e3f0cefb7d",
+        "date": "2026-12-15T23:40:36Z",
+        "subject": "chore: bump website version to v0.0.38 [skip-version]"
       }
     ],
     "changes": [
@@ -488,8 +494,103 @@
       "Add local PHP server runner and protected development router",
       "chore: bump website version to v0.0.36 [skip-version]",
       "Add source-only implementation and verification backlog",
-      "chore: bump website version to v0.0.37 [skip-version]"
-    ]
+      "chore: bump website version to v0.0.37 [skip-version]",
+      "chore: bump website version to v0.0.38 [skip-version]"
+    ],
+    "changes_by_category": {
+      "Updates": [
+        "Initial commit",
+        "intial commit",
+        "Apply language selector to admin, school, teacher and parent layouts",
+        "Translate public support footer using selected language",
+        "Run four-language portal regression test in PHP CI",
+        "Document supported Malaysian languages, cache handling and translation limitations",
+        "Reject protocol-relative return URLs in language selector",
+        "Load reviewed programme translations in shared catalog",
+        "Render programme content, FAQ and table controls in selected language",
+        "Translate shared video gallery and preserve video titles",
+        "Verify actual rendered programme hero and gallery in every locale",
+        "data: add nationwide school directory SQL with email suppression and cache review",
+        "perf: redirect public requests to safe HTML snapshots before MySQL"
+      ],
+      "Build, testing and maintenance": [
+        "chore: untrack runtime html, download and uploads directories",
+        "chore: remove unused registration diagnostics and legacy script",
+        "chore: bump website version to v0.0.1 [skip-version]",
+        "chore: bump website version to v0.0.2 [skip-version]",
+        "chore: bump website version to v0.0.3 [skip-version]",
+        "chore: bump website version to v0.0.4 [skip-version]",
+        "chore: bump website version to v0.0.5 [skip-version]",
+        "chore: bump website version to v0.0.6 [skip-version]",
+        "chore: bump website version to v0.0.7 [skip-version]",
+        "chore: bump website version to v0.0.8 [skip-version]",
+        "chore: bump website version to v0.0.9 [skip-version]",
+        "chore: bump website version to v0.0.10 [skip-version]",
+        "chore: bump website version to v0.0.11 [skip-version]",
+        "chore: bump website version to v0.0.12 [skip-version]",
+        "chore: bump website version to v0.0.13 [skip-version]",
+        "chore: bump website version to v0.0.14 [skip-version]",
+        "chore: bump website version to v0.0.15 [skip-version]",
+        "chore: bump website version to v0.0.16 [skip-version]",
+        "chore: bump website version to v0.0.17 [skip-version]",
+        "chore: bump website version to v0.0.18 [skip-version]",
+        "chore: bump website version to v0.0.19 [skip-version]",
+        "chore: bump website version to v0.0.20 [skip-version]",
+        "chore: bump website version to v0.0.21 [skip-version]",
+        "chore: bump website version to v0.0.22 [skip-version]",
+        "chore: bump website version to v0.0.23 [skip-version]",
+        "chore: bump website version to v0.0.24 [skip-version]",
+        "chore: bump website version to v0.0.25 [skip-version]",
+        "chore: bump website version to v0.0.26 [skip-version]",
+        "chore: bump website version to v0.0.27 [skip-version]",
+        "chore: bump website version to v0.0.28 [skip-version]",
+        "chore: bump website version to v0.0.29 [skip-version]",
+        "chore: bump website version to v0.0.30 [skip-version]",
+        "chore: bump website version to v0.0.31 [skip-version]",
+        "chore: bump website version to v0.0.32 [skip-version]",
+        "chore: bump website version to v0.0.33 [skip-version]",
+        "chore: bump website version to v0.0.34 [skip-version]",
+        "chore: bump website version to v0.0.35 [skip-version]",
+        "chore: bump website version to v0.0.36 [skip-version]",
+        "chore: bump website version to v0.0.37 [skip-version]",
+        "chore: bump website version to v0.0.38 [skip-version]"
+      ],
+      "Features": [
+        "feat: show website version and enable automatic patch bump [skip-version]",
+        "feat: invalidate generated HTML cache on deployments and add PHP MySQL migrations",
+        "feat: blue mobile footer and secure nightly JSON directory snapshots",
+        "feat: import Malaysia school directory without sending Brevo emails",
+        "feat: add Johor schools MySQL import with verified-source email addresses and suppression",
+        "Add shared four-language portal translation catalog and selector",
+        "Add persistent language selection and reviewed interface text translations",
+        "Add four-language selector to JPN portal layout",
+        "Enable multi-language public navigation and bypass English HTML cache for translations",
+        "Add regression checks for language cookies, labels and role navigation",
+        "Add complete reviewed translations for programme page and video gallery",
+        "Add regression tests for programme and video translations",
+        "feat: add school equipment timeline and improve navigation, attendance and participation workflows",
+        "feat: promote school benefits and defer initial membership payment until 30 registrations",
+        "feat: use JSON directory for registration school searches and scoped member lookups",
+        "feat: refocus school invitations on STEM eSports participation and QR contact links",
+        "Add local PHP server runner and protected development router",
+        "Add source-only implementation and verification backlog"
+      ],
+      "Documentation": [
+        "docs: clarify HTML cache reset and persistent runtime folders",
+        "docs: require direct commits to main without branches or PRs"
+      ],
+      "Fixes": [
+        "fix: validate deployed VERSION and PHP migration filenames correctly",
+        "fix: switch all registration verification to email-only",
+        "fix: repair 404 public links while preserving Hostinger routing configuration",
+        "fix: correct school entitlements and secure people forms; start shared portal redesign",
+        "fix: use exclusive responsive navigation and faded mobile hero background",
+        "fix: show complete mobile hero artwork without cropping",
+        "fix: keep tournament filters and pagination functional from HTML cache"
+      ]
+    }
   },
-  "draft_releases": []
+  "draft_releases": [],
+  "unresolved_releases": [],
+  "noncommit_tags": []
 }
