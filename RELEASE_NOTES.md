@@ -5,7 +5,7 @@ Repository: `aidilazharo/esports`
 Generated from Git ancestry. Published means a GitHub release exists; tagged or draft is not proof of deployment.
 Schoolday platform markers are listed separately and do not imply store approval.
 
-Tracked source commits: **81**. Release groups: **0**.
+Tracked source commits: **83**. Release groups: **0**.
 
 ## Unreleased
 
@@ -24,6 +24,7 @@ Tracked source commits: **81**. Release groups: **0**.
 - Verify actual rendered programme hero and gallery in every locale
 - data: add nationwide school directory SQL with email suppression and cache review
 - perf: redirect public requests to safe HTML snapshots before MySQL
+- Standardize task execution tracking fields
 
 ### Build, testing and maintenance
 
@@ -67,6 +68,7 @@ Tracked source commits: **81**. Release groups: **0**.
 - chore: bump website version to v0.0.36 [skip-version]
 - chore: bump website version to v0.0.37 [skip-version]
 - chore: bump website version to v0.0.38 [skip-version]
+- chore: bump website version to v0.0.39 [skip-version]
 
 ### Features
 

@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 81,
+  "total_commit_count": 83,
   "releases": [],
   "unreleased": {
-    "commit_count": 81,
+    "commit_count": 83,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -413,6 +413,16 @@
         "sha": "35620e70d225c4573ce9f3a8c93398e3f0cefb7d",
         "date": "2026-12-15T23:40:36Z",
         "subject": "chore: bump website version to v0.0.38 [skip-version]"
+      },
+      {
+        "sha": "53f269da0b14b9365fefbe495bfd1ac2f699bd4e",
+        "date": "2026-12-20T11:50:31+08:00",
+        "subject": "Standardize task execution tracking fields"
+      },
+      {
+        "sha": "074cc8f8a17639aaa3e05d24c208e92fc70298be",
+        "date": "2026-12-20T03:50:45Z",
+        "subject": "chore: bump website version to v0.0.39 [skip-version]"
       }
     ],
     "changes": [
@@ -495,7 +505,9 @@
       "chore: bump website version to v0.0.36 [skip-version]",
       "Add source-only implementation and verification backlog",
       "chore: bump website version to v0.0.37 [skip-version]",
-      "chore: bump website version to v0.0.38 [skip-version]"
+      "chore: bump website version to v0.0.38 [skip-version]",
+      "Standardize task execution tracking fields",
+      "chore: bump website version to v0.0.39 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -511,7 +523,8 @@
         "Translate shared video gallery and preserve video titles",
         "Verify actual rendered programme hero and gallery in every locale",
         "data: add nationwide school directory SQL with email suppression and cache review",
-        "perf: redirect public requests to safe HTML snapshots before MySQL"
+        "perf: redirect public requests to safe HTML snapshots before MySQL",
+        "Standardize task execution tracking fields"
       ],
       "Build, testing and maintenance": [
         "chore: untrack runtime html, download and uploads directories",
@@ -553,7 +566,8 @@
         "chore: bump website version to v0.0.35 [skip-version]",
         "chore: bump website version to v0.0.36 [skip-version]",
         "chore: bump website version to v0.0.37 [skip-version]",
-        "chore: bump website version to v0.0.38 [skip-version]"
+        "chore: bump website version to v0.0.38 [skip-version]",
+        "chore: bump website version to v0.0.39 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",
