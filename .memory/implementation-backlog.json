@@ -40,7 +40,21 @@
       "dependsOn": [],
       "sources": [
         "Repository source and server workflow audit, 2026-12-05"
-      ]
+      ],
+      "execution": {
+        "schema": 1,
+        "taskId": "ES-001",
+        "startedAt": null,
+        "endedAt": null,
+        "attemptCount": null,
+        "attemptCountSince": null,
+        "lastAttemptStartedAt": null,
+        "lastAttemptEndedAt": null,
+        "attemptStatus": "not_observed",
+        "developmentPlan": null,
+        "testPlan": null,
+        "testErrorLogs": null
+      }
     },
     {
       "id": "ES-002",
@@ -62,7 +76,21 @@
       "dependsOn": [],
       "sources": [
         "Repository source and server workflow audit, 2026-12-05"
-      ]
+      ],
+      "execution": {
+        "schema": 1,
+        "taskId": "ES-002",
+        "startedAt": null,
+        "endedAt": null,
+        "attemptCount": null,
+        "attemptCountSince": null,
+        "lastAttemptStartedAt": null,
+        "lastAttemptEndedAt": null,
+        "attemptStatus": "not_observed",
+        "developmentPlan": null,
+        "testPlan": null,
+        "testErrorLogs": null
+      }
     },
     {
       "id": "ES-003",
@@ -84,7 +112,21 @@
       "dependsOn": [],
       "sources": [
         "Repository source and server workflow audit, 2026-12-05"
-      ]
+      ],
+      "execution": {
+        "schema": 1,
+        "taskId": "ES-003",
+        "startedAt": null,
+        "endedAt": null,
+        "attemptCount": null,
+        "attemptCountSince": null,
+        "lastAttemptStartedAt": null,
+        "lastAttemptEndedAt": null,
+        "attemptStatus": "not_observed",
+        "developmentPlan": null,
+        "testPlan": null,
+        "testErrorLogs": null
+      }
     }
   ]
 }
