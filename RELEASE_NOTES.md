@@ -5,7 +5,7 @@ Repository: `aidilazharo/esports`
 Generated from Git ancestry. Published means a GitHub release exists; tagged or draft is not proof of deployment.
 Schoolday platform markers are listed separately and do not imply store approval.
 
-Tracked source commits: **83**. Release groups: **0**.
+Tracked source commits: **85**. Release groups: **0**.
 
 ## Unreleased
 
@@ -69,6 +69,8 @@ Tracked source commits: **83**. Release groups: **0**.
 - chore: bump website version to v0.0.37 [skip-version]
 - chore: bump website version to v0.0.38 [skip-version]
 - chore: bump website version to v0.0.39 [skip-version]
+- chore: clear implementation backlog
+- chore: bump website version to v0.0.40 [skip-version]
 
 ### Features
 

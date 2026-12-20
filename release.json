@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 83,
+  "total_commit_count": 85,
   "releases": [],
   "unreleased": {
-    "commit_count": 83,
+    "commit_count": 85,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -423,6 +423,16 @@
         "sha": "074cc8f8a17639aaa3e05d24c208e92fc70298be",
         "date": "2026-12-20T03:50:45Z",
         "subject": "chore: bump website version to v0.0.39 [skip-version]"
+      },
+      {
+        "sha": "cb6280a7d89bfdcfeeeec60fcb7f95d629941574",
+        "date": "2026-12-20T19:22:34+08:00",
+        "subject": "chore: clear implementation backlog"
+      },
+      {
+        "sha": "b09093df72b27dc36e561b6c8c486097be551372",
+        "date": "2026-12-20T11:22:46Z",
+        "subject": "chore: bump website version to v0.0.40 [skip-version]"
       }
     ],
     "changes": [
@@ -507,7 +517,9 @@
       "chore: bump website version to v0.0.37 [skip-version]",
       "chore: bump website version to v0.0.38 [skip-version]",
       "Standardize task execution tracking fields",
-      "chore: bump website version to v0.0.39 [skip-version]"
+      "chore: bump website version to v0.0.39 [skip-version]",
+      "chore: clear implementation backlog",
+      "chore: bump website version to v0.0.40 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -567,7 +579,9 @@
         "chore: bump website version to v0.0.36 [skip-version]",
         "chore: bump website version to v0.0.37 [skip-version]",
         "chore: bump website version to v0.0.38 [skip-version]",
-        "chore: bump website version to v0.0.39 [skip-version]"
+        "chore: bump website version to v0.0.39 [skip-version]",
+        "chore: clear implementation backlog",
+        "chore: bump website version to v0.0.40 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",
