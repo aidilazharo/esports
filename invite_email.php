@@ -641,7 +641,8 @@ function buildInvitationEmail(
     <div style="padding:15px;background:#eef5ff;border:1px solid #cfe2ff;border-radius:8px;margin:16px 0;">
         <h2 style="font-size:17px;margin:0 0 8px;color:#084298;">Penyertaan dan kemudahan program</h2>
         <p style="margin:0 0 8px;">Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.</p>
-        <p style="margin:0;font-size:13px;">Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Tiada yuran penyertaan dikenakan kepada guru pasukan.</p>
+        <p style="margin:0 0 6px;color:#084298;font-size:19px;font-weight:bold;">Hanya sekitar RM8.30 sebulan</p>
+        <p style="margin:0;font-size:13px;">Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Anggaran bulanan berdasarkan yuran tahunan dibahagikan kepada 12 bulan. Tiada yuran penyertaan dikenakan kepada guru pasukan.</p>
     </div>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Mulakan dengan langkah mudah</h2>
     <ol style="padding-left:20px;margin:0 0 14px;"><li>Daftarkan sekolah dan lantik guru penyelaras.</li><li>Jemput murid mendaftar secara sukarela dengan kebenaran ibu bapa atau penjaga.</li><li>Pantau pencapaian pendaftaran dan kelayakan program melalui portal sekolah.</li></ol>
@@ -703,6 +704,7 @@ MANFAAT KEPADA SEKOLAH
 
 PENYERTAAN DAN KEMUDAHAN PROGRAM
 Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.
+Hanya sekitar RM8.30 sebulan (anggaran berdasarkan RM100 setahun dibahagikan kepada 12 bulan).
 Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Tiada yuran penyertaan dikenakan kepada guru pasukan.
 
 PENCAPAIAN KEMUDAHAN SEHINGGA 30 MURID AKTIF
