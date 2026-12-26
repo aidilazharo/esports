@@ -5,6 +5,8 @@
  * Sends ONE school invitation per execution using the Brevo Transactional Email API.
  * Intended for Hostinger Cron every 10 minutes.
  * Production sending is enforced by this script: Monday-Friday, 09:00-15:00 Asia/Kuala_Lumpur (GMT+8).
+ * Opening this page without a key or mode displays a sample invitation and PDF download.
+ * Cron/CLI requests and HTTP requests with a key retain their sending behavior.
  *
  * Test:
  *   /invite_email?mode=test
@@ -67,8 +69,19 @@ function loadInviteEnv(string $file): void
 }
 
 loadInviteEnv(__DIR__ . '/.env');
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/includes/school_email_policy.php';
+$previewInvitation = PHP_SAPI !== 'cli'
+    && strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'GET'
+    && (strtolower(trim((string) ($_GET['mode'] ?? ''))) === 'preview'
+        || (!isset($_GET['mode']) && !isset($_GET['key'])));
+if ($previewInvitation) {
+    if (!is_file(__DIR__ . '/.env')) {
+        loadInviteEnv(__DIR__ . '/env');
+    }
+    define('APP_URL', rtrim((string) (getenv('APP_URL') ?: 'https://esports.metadata.technology'), '/'));
+} else {
+    require_once __DIR__ . '/config.php';
+    require_once __DIR__ . '/includes/school_email_policy.php';
+}
 
 // Use Malaysia time for all human-facing and database tracking timestamps.
 date_default_timezone_set('Asia/Kuala_Lumpur');
@@ -613,6 +626,38 @@ TEXT;
         'text' => $text,
         'unsubscribe_url' => $unsubscribeUrl,
     ];
+}
+
+if ($previewInvitation) {
+    $preview = buildInvitationEmail(
+        '[Nama Sekolah]',
+        'CONTOH',
+        $metadataLogoBase64,
+        $signatureBase64,
+        $equipmentPreviewBase64,
+        $websiteQrBase64,
+        $whatsappQrBase64,
+        'preview-only',
+        new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')),
+        true
+    );
+    $html = str_replace(
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f4f6;padding:24px 10px;">',
+        '<table id="invitation-preview" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f4f6;padding:24px 10px;">',
+        $preview['html']
+    );
+    $toolbar = '<div class="preview-toolbar"><span>Contoh e-mel jemputan sekolah — tiada e-mel dihantar</span>'
+        . '<button id="download-pdf" type="button" aria-label="Muat turun PDF">'
+        . '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h.01"/></svg>'
+        . ' Muat turun PDF</button></div>';
+    $style = '<style>.preview-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #d1d5db;font:14px Arial,sans-serif;color:#374151}.preview-toolbar button{display:flex;align-items:center;gap:6px;white-space:nowrap;border:0;border-radius:6px;padding:10px 14px;background:#0d6efd;color:#fff;cursor:pointer;font-weight:bold}.preview-toolbar button:disabled{opacity:.6;cursor:wait}@media print{.preview-toolbar{display:none}}</style>';
+    $html = str_replace('</head>', $style . '</head>', $html);
+    $html = preg_replace('/(<body\b[^>]*>)/', '$1' . $toolbar, $html, 1);
+    $html = str_replace('</body>', '<script src="assets/js/vendor/html2pdf.bundle.min.js"></script><script src="assets/js/invitation-preview.js"></script></body>', (string) $html);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-store');
+    echo $html;
+    exit;
 }
 
 $apiKey = trim((string) (getenv('BREVO_API_KEY') ?: ''));
