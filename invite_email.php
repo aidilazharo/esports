@@ -548,7 +548,7 @@ function buildInvitationEmail(
         <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Laman Web Program</a></td>
         <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#198754;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Sertai WhatsApp</a></td></tr>
     </table>
-    <p style="font-size:13px;margin:0 0 14px;">Pertanyaan: <strong>09-5818322</strong></p>
+    <p style="font-size:13px;margin:0 0 14px;">Pertanyaan: <strong>012-3453222</strong></p>
     <p style="margin:0 0 6px;">Sekian, terima kasih.</p>
 
     <img src="data:image/png;base64,{$signatureBase64}" alt="Tandatangan" width="108" style="display:block;width:108px;max-width:100%;height:auto;border:0;background-color:transparent;margin:8px 0 4px 0;">
@@ -608,7 +608,7 @@ Kami amat mengalu-alukan penyertaan pihak sekolah. Imbas kod QR dalam e-mel HTML
 
 Laman Web Program: {$websiteUrl}
 WhatsApp: {$whatsappUrl}
-Pertanyaan: 09-5818322
+Pertanyaan: 012-3453222
 
 Sekian, terima kasih.
 
