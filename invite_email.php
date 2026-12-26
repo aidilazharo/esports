@@ -445,8 +445,11 @@ function buildInvitationEmail(
     // Use the same equipment rules as the school profile, without showing
     // another school's progress or implying that eligibility confirms delivery.
     $catalog = equipmentCatalog();
-    $milestoneRows = '';
+    $milestoneCards = '';
     $milestoneLines = [];
+    $iconBaseUrl = rtrim((string) APP_URL, '/') . '/assets/images/invitation-icons/';
+    $websiteIconUrl = h($iconBaseUrl . 'globe2.png');
+    $whatsappIconUrl = h($iconBaseUrl . 'whatsapp.png');
     foreach (equipmentMilestonesUpTo(30) as $milestone) {
         $threshold = (int) $milestone['threshold'];
         $labels = array_map(
@@ -454,9 +457,18 @@ function buildInvitationEmail(
             $milestone['items']
         );
         $label = implode(' + ', $labels);
-        $milestoneRows .= '<tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;white-space:nowrap;">'
-            . '<strong>' . $threshold . '</strong> murid aktif</td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">'
-            . h($label) . '</td></tr>';
+        $icons = '';
+        foreach ($milestone['items'] as $item) {
+            $iconName = str_replace('bi-', '', (string) $catalog[$item['type']]['icon']);
+            $iconUrl = h($iconBaseUrl . $iconName . '.png');
+            $icons .= '<img src="' . $iconUrl . '" width="18" height="18" alt="" '
+                . 'style="display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;">';
+        }
+        $milestoneCards .= '<td width="14%" valign="top" align="center" style="border-top:3px solid #0d6efd;'
+            . 'padding:8px 2px 5px;color:#27364a;font-family:Arial,Helvetica,sans-serif;word-break:break-word;">'
+            . '<div style="font-size:16px;font-weight:bold;line-height:1.3;">' . $threshold . '</div>'
+            . '<div style="margin:5px 0;min-height:18px;">' . $icons . '</div>'
+            . '<div style="font-size:11px;line-height:1.35;">' . h($label) . '</div></td>';
         $milestoneLines[] = '- ' . $threshold . ' murid aktif: ' . $label;
     }
     $milestoneText = implode("\n", $milestoneLines);
@@ -549,8 +561,8 @@ function buildInvitationEmail(
         <li><strong>Pengiktirafan:</strong> peluang penyertaan dalam pertandingan dan sijil tertakluk kepada syarat serta penyempurnaan modul program.</li>
     </ul>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Pencapaian kemudahan sehingga 30 murid aktif</h2>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;border:1px solid #d7e8ff;font-size:13px;">
-        {$milestoneRows}
+    <table role="presentation" width="100%" cellspacing="4" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">
+        <tr>{$milestoneCards}</tr>
     </table>
     <p style="font-size:12px;color:#4b5563;margin:8px 0 14px;">Hanya ahli aktif yang berdaftar dalam tahun semasa diambil kira. Kelayakan tertakluk kepada syarat program dan tidak mengesahkan penghantaran. Kitaran diulang bagi setiap 30 ahli aktif yang layak.</p>
     <div style="padding:15px;background:#eef5ff;border:1px solid #cfe2ff;border-radius:8px;margin:16px 0;">
@@ -565,8 +577,8 @@ function buildInvitationEmail(
     <p style="font-size:13px;margin:0 0 14px;">Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
     <p style="margin:0 0 14px;">Kami amat mengalu-alukan penyertaan pihak sekolah. Untuk mengetahui lebih lanjut tentang modul, kemudahan dan tatacara penyertaan, sila imbas kod QR Laman Web atau WhatsApp di atas, atau gunakan pautan berikut.</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;">
-        <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Laman Web Program</a></td>
-        <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#198754;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;">Sertai WhatsApp</a></td></tr>
+        <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Laman Web Program</a></td>
+        <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#198754;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$whatsappIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Sertai WhatsApp</a></td></tr>
     </table>
     <p style="font-size:13px;margin:0 0 14px;">Pertanyaan: <strong>012-3453222</strong></p>
     <p style="margin:0 0 6px;">Sekian, terima kasih.</p>
