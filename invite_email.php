@@ -331,6 +331,75 @@ function h(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function invitationImageDataUri(string $path): string
+{
+    $image = @file_get_contents($path);
+    if ($image === false || $image === '') {
+        throw new RuntimeException('Invitation image unavailable: ' . basename($path));
+    }
+    return 'data:image/png;base64,' . base64_encode($image);
+}
+
+function invitationPdf(string $html): string
+{
+    if (!extension_loaded('gd')) {
+        throw new RuntimeException('The PHP GD extension is required to include invitation images in the PDF.');
+    }
+    $autoload = __DIR__ . '/vendor/autoload.php';
+    if (!is_file($autoload)) {
+        throw new RuntimeException('PDF dependencies are missing. Run composer install on the server.');
+    }
+    require_once $autoload;
+    if (!class_exists(\Dompdf\Dompdf::class)) {
+        throw new RuntimeException('PDF dependencies are outdated. Run composer install on the server.');
+    }
+    // Email wrapper tables cannot break across pages in dompdf. Unwrap only
+    // the two outer layout tables so the same content can flow across pages.
+    $document = new DOMDocument();
+    if (!$document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+        throw new RuntimeException('Unable to prepare the invitation PDF.');
+    }
+    $xpath = new DOMXPath($document);
+    $body = $document->getElementsByTagName('body')->item(0);
+    $layout = $xpath->query('//table[@width="782"]')->item(0);
+    if (!$body || !$layout) {
+        throw new RuntimeException('Invitation PDF layout is unavailable.');
+    }
+    $cells = $xpath->query('./tr/td | ./tbody/tr/td', $layout);
+    if (!$cells || $cells->length !== 2) {
+        throw new RuntimeException('Invitation PDF layout is invalid.');
+    }
+    $content = $document->createElement('div');
+    $content->setAttribute('style', 'font-family:DejaVu Sans,sans-serif;color:#1f2937;font-size:12px;');
+    foreach ($cells as $cell) {
+        while ($cell->firstChild) {
+            $content->appendChild($cell->firstChild);
+        }
+    }
+    while ($body->firstChild) {
+        $body->removeChild($body->firstChild);
+    }
+    $body->appendChild($content);
+    $contentHtml = $document->saveHTML($content);
+    if ($contentHtml === false) {
+        throw new RuntimeException('Unable to prepare the invitation PDF.');
+    }
+    $pdfHtml = '<!doctype html><html><head><meta charset="UTF-8"></head><body>'
+        . $contentHtml . '</body></html>';
+    $options = new \Dompdf\Options();
+    $options->set('isRemoteEnabled', false);
+    $options->set('defaultFont', 'DejaVu Sans');
+    $pdf = new \Dompdf\Dompdf($options);
+    $pdf->setPaper('A4');
+    $pdf->loadHtml($pdfHtml, 'UTF-8');
+    $pdf->render();
+    $output = $pdf->output();
+    if (!str_starts_with($output, '%PDF-')) {
+        throw new RuntimeException('Unable to create the invitation PDF.');
+    }
+    return $output;
+}
+
 function malayDate(DateTimeInterface $date): string
 {
     $months = [
@@ -447,9 +516,13 @@ function buildInvitationEmail(
     $catalog = equipmentCatalog();
     $milestoneCards = '';
     $milestoneLines = [];
-    $iconBaseUrl = rtrim((string) APP_URL, '/') . '/assets/images/invitation-icons/';
-    $websiteIconUrl = h($iconBaseUrl . 'globe2.png');
-    $whatsappIconUrl = h($iconBaseUrl . 'whatsapp.png');
+    $iconDirectory = __DIR__ . '/assets/images/invitation-icons/';
+    $websiteIconUrl = invitationImageDataUri($iconDirectory . 'globe2-blue.png');
+    $whatsappIconUrl = invitationImageDataUri($iconDirectory . 'whatsapp-blue.png');
+    $schoolIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/school.png');
+    $teacherIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/teacher.png');
+    $studentIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/child.png');
+    $unsubscribeIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/info.png');
     foreach (equipmentMilestonesUpTo(30) as $milestone) {
         $threshold = (int) $milestone['threshold'];
         $labels = array_map(
@@ -460,7 +533,7 @@ function buildInvitationEmail(
         $icons = '';
         foreach ($milestone['items'] as $item) {
             $iconName = str_replace('bi-', '', (string) $catalog[$item['type']]['icon']);
-            $iconUrl = h($iconBaseUrl . $iconName . '.png');
+            $iconUrl = invitationImageDataUri($iconDirectory . $iconName . '.png');
             $icons .= '<img src="' . $iconUrl . '" width="18" height="18" alt="" '
                 . 'style="display:inline-block;width:18px;height:18px;border:0;vertical-align:middle;">';
         }
@@ -572,13 +645,17 @@ function buildInvitationEmail(
     </div>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Mulakan dengan langkah mudah</h2>
     <ol style="padding-left:20px;margin:0 0 14px;"><li>Daftarkan sekolah dan lantik guru penyelaras.</li><li>Jemput murid mendaftar secara sukarela dengan kebenaran ibu bapa atau penjaga.</li><li>Pantau pencapaian pendaftaran dan kelayakan program melalui portal sekolah.</li></ol>
-    <p style="text-align:center;margin:20px 0;"><a href="{$safeRegisterUrl}" style="display:inline-block;background:#0d6efd;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">Daftar Sekolah</a></p>
-    <p style="text-align:center;margin:0 0 16px;"><a href="{$safeTeacherUrl}">Daftar Guru</a> &nbsp;·&nbsp; <a href="{$safeStudentUrl}">Daftar Murid</a> &nbsp;·&nbsp; <a href="{$safeWebsiteUrl}">Maklumat Program</a></p>
-    <p style="font-size:13px;margin:0 0 14px;">Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:12px 0 16px;">
+        <tr><td align="center" style="padding:5px;"><a href="{$safeRegisterUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$schoolIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Daftar Sekolah</a></td>
+        <td align="center" style="padding:5px;"><a href="{$safeTeacherUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$teacherIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Daftar Guru</a></td></tr>
+        <tr><td align="center" style="padding:5px;"><a href="{$safeStudentUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$studentIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Daftar Murid</a></td>
+        <td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Maklumat Program</a></td></tr>
+    </table>
+    <p style="font-size:13px;margin:0 0 14px;">Pelaksanaan di Pahang merujuk kepada kebenaran JPN Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
     <p style="margin:0 0 14px;">Kami amat mengalu-alukan penyertaan pihak sekolah. Untuk mengetahui lebih lanjut tentang modul, kemudahan dan tatacara penyertaan, sila imbas kod QR Laman Web atau WhatsApp di atas, atau gunakan pautan berikut.</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;">
-        <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Laman Web Program</a></td>
-        <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#198754;color:#fff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$whatsappIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Sertai WhatsApp</a></td></tr>
+        <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Laman Web Program</a></td>
+        <td align="center" style="padding:5px;"><a href="{$safeWhatsappUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$whatsappIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Sertai WhatsApp</a></td></tr>
     </table>
     <p style="font-size:13px;margin:0 0 14px;">Pertanyaan: <strong>012-3453222</strong></p>
     <p style="margin:0 0 6px;">Sekian, terima kasih.</p>
@@ -593,7 +670,7 @@ function buildInvitationEmail(
 
     <div style="border-top:1px solid #e5e7eb;margin-top:24px;padding-top:14px;font-size:11px;line-height:1.45;color:#6b7280;">
         E-mel ini dihantar kepada pihak sekolah berkaitan program di atas. Jika pihak tuan/puan tidak lagi ingin menerima e-mel daripada kami,
-        sila <a href="{$safeUnsubscribeUrl}" style="color:#6b7280;text-decoration:underline;">klik di sini untuk berhenti menerima e-mel</a>.
+        sila <a href="{$safeUnsubscribeUrl}" style="display:inline-block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:7px 9px;text-decoration:none;"><img src="{$unsubscribeIconUrl}" width="14" height="14" alt="" style="width:14px;height:14px;border:0;vertical-align:middle;margin-right:5px;">klik di sini untuk berhenti menerima e-mel</a>.
     </div>
 </td>
 </tr>
@@ -638,7 +715,7 @@ MULAKAN DENGAN LANGKAH MUDAH
 3. Daftar murid secara sukarela dengan kebenaran ibu bapa atau penjaga: {$studentUrl}
 4. Pantau pencapaian melalui portal sekolah: {$websiteUrl}
 
-Surat kebenaran JPN Pahang dilampirkan sebagai rujukan pelaksanaan di Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.
+Pelaksanaan di Pahang merujuk kepada kebenaran JPN Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.
 
 Kami amat mengalu-alukan penyertaan pihak sekolah. Imbas kod QR dalam e-mel HTML atau gunakan pautan berikut untuk maklumat program dan pertanyaan:
 
@@ -906,24 +983,11 @@ try {
         ])),
     ];
 
-    // Attach the JPN Pahang approval letter as a real PDF attachment.
-    // The required production file is: /download/jpnp.pdf
-    $jpnpPdfPath = __DIR__ . '/download/jpnp.pdf';
-
-    if (!is_file($jpnpPdfPath) || !is_readable($jpnpPdfPath)) {
-        error_log('Required JPN Pahang attachment is missing or unreadable: ' . $jpnpPdfPath);
-        respond('Email was not sent because /download/jpnp.pdf could not be found or read.', 500);
-    }
-
-    $jpnpPdfBinary = file_get_contents($jpnpPdfPath);
-    if ($jpnpPdfBinary === false || $jpnpPdfBinary === '') {
-        error_log('Unable to read JPN Pahang attachment: ' . $jpnpPdfPath);
-        respond('Email was not sent because /download/jpnp.pdf could not be read.', 500);
-    }
-
+    // Render the actual personalised email, so attachment and message match.
+    $invitationPdf = invitationPdf($email['html']);
     $payload['attachment'] = [[
-        'content' => base64_encode($jpnpPdfBinary),
-        'name' => 'jpnp.pdf',
+        'content' => base64_encode($invitationPdf),
+        'name' => 'Jemputan-STEM-eSports-' . preg_replace('/[^A-Za-z0-9_-]/', '', $schoolCode) . '.pdf',
     ]];
 
     if ($replyToEmail !== '') {
