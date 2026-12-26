@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 97,
+  "total_commit_count": 99,
   "releases": [],
   "unreleased": {
-    "commit_count": 97,
+    "commit_count": 99,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -493,6 +493,16 @@
         "sha": "0d475778bf7a9c4cd5a35be43c22f24744bf71e1",
         "date": "2026-12-26T07:03:11Z",
         "subject": "chore: bump website version to v0.0.46 [skip-version]"
+      },
+      {
+        "sha": "839bb69ab3bb8d59f743d0ca3809570dc6d730b2",
+        "date": "2026-12-26T17:26:51+08:00",
+        "subject": "Simplify invitation heading and preview"
+      },
+      {
+        "sha": "1859e2dc1ce7478f74444a74deaafa379167c99f",
+        "date": "2026-12-26T09:27:06Z",
+        "subject": "chore: bump website version to v0.0.47 [skip-version]"
       }
     ],
     "changes": [
@@ -591,7 +601,9 @@
       "Attach personalised school invitation PDF",
       "chore: bump website version to v0.0.45 [skip-version]",
       "Highlight approximate monthly school membership cost",
-      "chore: bump website version to v0.0.46 [skip-version]"
+      "chore: bump website version to v0.0.46 [skip-version]",
+      "Simplify invitation heading and preview",
+      "chore: bump website version to v0.0.47 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -612,7 +624,8 @@
         "Update school invitation contact number",
         "Show school equipment milestones in invitation",
         "Attach personalised school invitation PDF",
-        "Highlight approximate monthly school membership cost"
+        "Highlight approximate monthly school membership cost",
+        "Simplify invitation heading and preview"
       ],
       "Build, testing and maintenance": [
         "chore: untrack runtime html, download and uploads directories",
@@ -663,7 +676,8 @@
         "chore: bump website version to v0.0.43 [skip-version]",
         "chore: bump website version to v0.0.44 [skip-version]",
         "chore: bump website version to v0.0.45 [skip-version]",
-        "chore: bump website version to v0.0.46 [skip-version]"
+        "chore: bump website version to v0.0.46 [skip-version]",
+        "chore: bump website version to v0.0.47 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",
