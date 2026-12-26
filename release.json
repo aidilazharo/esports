@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 85,
+  "total_commit_count": 97,
   "releases": [],
   "unreleased": {
-    "commit_count": 85,
+    "commit_count": 97,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -433,6 +433,66 @@
         "sha": "b09093df72b27dc36e561b6c8c486097be551372",
         "date": "2026-12-20T11:22:46Z",
         "subject": "chore: bump website version to v0.0.40 [skip-version]"
+      },
+      {
+        "sha": "845c6ddca094e4e76192c689d70a255954e91ad7",
+        "date": "2026-12-26T12:21:45+08:00",
+        "subject": "Add school invitation preview and PDF download"
+      },
+      {
+        "sha": "daa6cd194015f913596db8db510ef4ceb51316cd",
+        "date": "2026-12-26T04:22:09Z",
+        "subject": "chore: bump website version to v0.0.41 [skip-version]"
+      },
+      {
+        "sha": "b6924cec51c0804c418887410b52081b429f01c4",
+        "date": "2026-12-26T12:50:41+08:00",
+        "subject": "Update school invitation contact number"
+      },
+      {
+        "sha": "5141fbcefe892b1e16b28467f9a9a1bbe26f309f",
+        "date": "2026-12-26T04:51:07Z",
+        "subject": "chore: bump website version to v0.0.42 [skip-version]"
+      },
+      {
+        "sha": "a4c421f4e2dd87c7c14693c748e4a2297dcc3b72",
+        "date": "2026-12-26T12:57:18+08:00",
+        "subject": "Show school equipment milestones in invitation"
+      },
+      {
+        "sha": "aae88b69aae343f1d8d2017978a9a2d315c5feca",
+        "date": "2026-12-26T04:57:31Z",
+        "subject": "chore: bump website version to v0.0.43 [skip-version]"
+      },
+      {
+        "sha": "f3faa1ab699630c15cf430af09b097c57f681ac0",
+        "date": "2026-12-26T13:11:25+08:00",
+        "subject": "Add visual equipment milestones to school invitations"
+      },
+      {
+        "sha": "14ff30e1f778ceb8be6cf4c9565386dd2bb28234",
+        "date": "2026-12-26T05:11:48Z",
+        "subject": "chore: bump website version to v0.0.44 [skip-version]"
+      },
+      {
+        "sha": "ac3ed415c8353070b4909dece8316d68c3a83e05",
+        "date": "2026-12-26T14:20:36+08:00",
+        "subject": "Attach personalised school invitation PDF"
+      },
+      {
+        "sha": "549440784ef84235d9ee2d975d22638948ecbf26",
+        "date": "2026-12-26T06:20:59Z",
+        "subject": "chore: bump website version to v0.0.45 [skip-version]"
+      },
+      {
+        "sha": "3b4c59bd0d063a60507a3a17832c0e6cd832b2e7",
+        "date": "2026-12-26T15:02:58+08:00",
+        "subject": "Highlight approximate monthly school membership cost"
+      },
+      {
+        "sha": "0d475778bf7a9c4cd5a35be43c22f24744bf71e1",
+        "date": "2026-12-26T07:03:11Z",
+        "subject": "chore: bump website version to v0.0.46 [skip-version]"
       }
     ],
     "changes": [
@@ -519,7 +579,19 @@
       "Standardize task execution tracking fields",
       "chore: bump website version to v0.0.39 [skip-version]",
       "chore: clear implementation backlog",
-      "chore: bump website version to v0.0.40 [skip-version]"
+      "chore: bump website version to v0.0.40 [skip-version]",
+      "Add school invitation preview and PDF download",
+      "chore: bump website version to v0.0.41 [skip-version]",
+      "Update school invitation contact number",
+      "chore: bump website version to v0.0.42 [skip-version]",
+      "Show school equipment milestones in invitation",
+      "chore: bump website version to v0.0.43 [skip-version]",
+      "Add visual equipment milestones to school invitations",
+      "chore: bump website version to v0.0.44 [skip-version]",
+      "Attach personalised school invitation PDF",
+      "chore: bump website version to v0.0.45 [skip-version]",
+      "Highlight approximate monthly school membership cost",
+      "chore: bump website version to v0.0.46 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -536,7 +608,11 @@
         "Verify actual rendered programme hero and gallery in every locale",
         "data: add nationwide school directory SQL with email suppression and cache review",
         "perf: redirect public requests to safe HTML snapshots before MySQL",
-        "Standardize task execution tracking fields"
+        "Standardize task execution tracking fields",
+        "Update school invitation contact number",
+        "Show school equipment milestones in invitation",
+        "Attach personalised school invitation PDF",
+        "Highlight approximate monthly school membership cost"
       ],
       "Build, testing and maintenance": [
         "chore: untrack runtime html, download and uploads directories",
@@ -581,7 +657,13 @@
         "chore: bump website version to v0.0.38 [skip-version]",
         "chore: bump website version to v0.0.39 [skip-version]",
         "chore: clear implementation backlog",
-        "chore: bump website version to v0.0.40 [skip-version]"
+        "chore: bump website version to v0.0.40 [skip-version]",
+        "chore: bump website version to v0.0.41 [skip-version]",
+        "chore: bump website version to v0.0.42 [skip-version]",
+        "chore: bump website version to v0.0.43 [skip-version]",
+        "chore: bump website version to v0.0.44 [skip-version]",
+        "chore: bump website version to v0.0.45 [skip-version]",
+        "chore: bump website version to v0.0.46 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",
@@ -601,7 +683,9 @@
         "feat: use JSON directory for registration school searches and scoped member lookups",
         "feat: refocus school invitations on STEM eSports participation and QR contact links",
         "Add local PHP server runner and protected development router",
-        "Add source-only implementation and verification backlog"
+        "Add source-only implementation and verification backlog",
+        "Add school invitation preview and PDF download",
+        "Add visual equipment milestones to school invitations"
       ],
       "Documentation": [
         "docs: clarify HTML cache reset and persistent runtime folders",

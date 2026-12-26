@@ -5,7 +5,7 @@ Repository: `aidilazharo/esports`
 Generated from Git ancestry. Published means a GitHub release exists; tagged or draft is not proof of deployment.
 Schoolday platform markers are listed separately and do not imply store approval.
 
-Tracked source commits: **85**. Release groups: **0**.
+Tracked source commits: **97**. Release groups: **0**.
 
 ## Unreleased
 
@@ -25,6 +25,10 @@ Tracked source commits: **85**. Release groups: **0**.
 - data: add nationwide school directory SQL with email suppression and cache review
 - perf: redirect public requests to safe HTML snapshots before MySQL
 - Standardize task execution tracking fields
+- Update school invitation contact number
+- Show school equipment milestones in invitation
+- Attach personalised school invitation PDF
+- Highlight approximate monthly school membership cost
 
 ### Build, testing and maintenance
 
@@ -71,6 +75,12 @@ Tracked source commits: **85**. Release groups: **0**.
 - chore: bump website version to v0.0.39 [skip-version]
 - chore: clear implementation backlog
 - chore: bump website version to v0.0.40 [skip-version]
+- chore: bump website version to v0.0.41 [skip-version]
+- chore: bump website version to v0.0.42 [skip-version]
+- chore: bump website version to v0.0.43 [skip-version]
+- chore: bump website version to v0.0.44 [skip-version]
+- chore: bump website version to v0.0.45 [skip-version]
+- chore: bump website version to v0.0.46 [skip-version]
 
 ### Features
 
@@ -92,6 +102,8 @@ Tracked source commits: **85**. Release groups: **0**.
 - feat: refocus school invitations on STEM eSports participation and QR contact links
 - Add local PHP server runner and protected development router
 - Add source-only implementation and verification backlog
+- Add school invitation preview and PDF download
+- Add visual equipment milestones to school invitations
 
 ### Documentation
 
