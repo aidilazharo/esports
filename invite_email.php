@@ -5,7 +5,7 @@
  * Sends ONE school invitation per execution using the Brevo Transactional Email API.
  * Intended for Hostinger Cron every 10 minutes.
  * Production sending is enforced by this script: Monday-Friday, 09:00-15:00 Asia/Kuala_Lumpur (GMT+8).
- * Opening this page without a key or mode displays a sample invitation and PDF download.
+ * Opening this page without a key or mode displays a sample invitation.
  * Cron/CLI requests and HTTP requests with a key retain their sending behavior.
  *
  * Test:
@@ -619,7 +619,7 @@ function buildInvitationEmail(
         Tuan/Puan Pengetua / Guru Besar,
     </p>
 
-    <div style="background:#0d6efd;color:#ffffff;padding:20px;border-radius:10px;margin:0 0 18px;">
+    <div style="color:#1f2937;margin:0 0 18px;">
         <div style="font-size:12px;font-weight:bold;letter-spacing:.5px;">STEM · TVET · AI · SUKAN ELEKTRONIK</div>
         <h1 style="font-size:22px;line-height:1.3;margin:8px 0;">Jemputan Menyertai Program STEM eSports</h1>
         <p style="margin:0;font-size:14px;">Bersama {$safeSchoolName} membina generasi pencipta teknologi.</p>
@@ -755,19 +755,11 @@ if ($previewInvitation) {
         new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')),
         true
     );
-    $html = str_replace(
-        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f4f6;padding:24px 10px;">',
-        '<table id="invitation-preview" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f4f6;padding:24px 10px;">',
-        $preview['html']
-    );
-    $toolbar = '<div class="preview-toolbar"><span>Contoh e-mel jemputan sekolah — tiada e-mel dihantar</span>'
-        . '<button id="download-pdf" type="button" aria-label="Muat turun PDF">'
-        . '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h.01"/></svg>'
-        . ' Muat turun PDF</button></div>';
-    $style = '<style>.preview-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #d1d5db;font:14px Arial,sans-serif;color:#374151}.preview-toolbar button{display:flex;align-items:center;gap:6px;white-space:nowrap;border:0;border-radius:6px;padding:10px 14px;background:#0d6efd;color:#fff;cursor:pointer;font-weight:bold}.preview-toolbar button:disabled{opacity:.6;cursor:wait}@media print{.preview-toolbar{display:none}}</style>';
+    $html = $preview['html'];
+    $toolbar = '<div class="preview-toolbar">Contoh e-mel jemputan sekolah — tiada e-mel dihantar</div>';
+    $style = '<style>.preview-toolbar{position:sticky;top:0;z-index:10;padding:12px 18px;background:#fff;border-bottom:1px solid #d1d5db;font:14px Arial,sans-serif;color:#374151}@media print{.preview-toolbar{display:none}}</style>';
     $html = str_replace('</head>', $style . '</head>', $html);
     $html = preg_replace('/(<body\b[^>]*>)/', '$1' . $toolbar, $html, 1);
-    $html = str_replace('</body>', '<script src="assets/js/vendor/html2pdf.bundle.min.js"></script><script src="assets/js/invitation-preview.js"></script></body>', (string) $html);
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-store');
     echo $html;
