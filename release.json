@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 99,
+  "total_commit_count": 109,
   "releases": [],
   "unreleased": {
-    "commit_count": 99,
+    "commit_count": 109,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -503,6 +503,56 @@
         "sha": "1859e2dc1ce7478f74444a74deaafa379167c99f",
         "date": "2026-12-26T09:27:06Z",
         "subject": "chore: bump website version to v0.0.47 [skip-version]"
+      },
+      {
+        "sha": "075f867431d3f351f00e93e73dbb8529e89f86c1",
+        "date": "2026-12-27T18:31:52+08:00",
+        "subject": "Add school photo thumbnails to invitation"
+      },
+      {
+        "sha": "5bb7dd183b5c0aafbb599fc1029d4243dc6220ea",
+        "date": "2026-12-27T10:32:14Z",
+        "subject": "chore: bump website version to v0.0.48 [skip-version]"
+      },
+      {
+        "sha": "1daecd82d3267cd2ec7376f373dac9755e691373",
+        "date": "2026-12-27T18:51:17+08:00",
+        "subject": "Arrange invitation photos in one row"
+      },
+      {
+        "sha": "c1c792bd1739337c39fe0f1dcdfbb81baa8a9296",
+        "date": "2026-12-27T10:51:30Z",
+        "subject": "chore: bump website version to v0.0.49 [skip-version]"
+      },
+      {
+        "sha": "d01f24bef00fb78fadef6b4d26b2a267c18d1f99",
+        "date": "2026-12-27T20:13:00+08:00",
+        "subject": "Refine invitation PDF filename and QR layout"
+      },
+      {
+        "sha": "9451b4b101279e94efc6ae803b2fadb9bb45b142",
+        "date": "2026-12-27T12:13:22Z",
+        "subject": "chore: bump website version to v0.0.50 [skip-version]"
+      },
+      {
+        "sha": "b6ca80b9e53b69a362099f009a0e3452c24f852b",
+        "date": "2026-12-27T20:51:03+08:00",
+        "subject": "Update invitation fee, approvals and signature wording"
+      },
+      {
+        "sha": "abd2e2fcda1494c042fe50b9aa173d070eb8f81d",
+        "date": "2026-12-27T12:51:18Z",
+        "subject": "chore: bump website version to v0.0.51 [skip-version]"
+      },
+      {
+        "sha": "e4abf084917149c30c382077e17296ef093c2e93",
+        "date": "2026-12-27T21:17:21+08:00",
+        "subject": "Select invitation recipients with no registered students"
+      },
+      {
+        "sha": "1db7ac0c5296116f8067b26c0a0aa3226ae7010c",
+        "date": "2026-12-27T13:17:44Z",
+        "subject": "chore: bump website version to v0.0.52 [skip-version]"
       }
     ],
     "changes": [
@@ -603,7 +653,17 @@
       "Highlight approximate monthly school membership cost",
       "chore: bump website version to v0.0.46 [skip-version]",
       "Simplify invitation heading and preview",
-      "chore: bump website version to v0.0.47 [skip-version]"
+      "chore: bump website version to v0.0.47 [skip-version]",
+      "Add school photo thumbnails to invitation",
+      "chore: bump website version to v0.0.48 [skip-version]",
+      "Arrange invitation photos in one row",
+      "chore: bump website version to v0.0.49 [skip-version]",
+      "Refine invitation PDF filename and QR layout",
+      "chore: bump website version to v0.0.50 [skip-version]",
+      "Update invitation fee, approvals and signature wording",
+      "chore: bump website version to v0.0.51 [skip-version]",
+      "Select invitation recipients with no registered students",
+      "chore: bump website version to v0.0.52 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -625,7 +685,11 @@
         "Show school equipment milestones in invitation",
         "Attach personalised school invitation PDF",
         "Highlight approximate monthly school membership cost",
-        "Simplify invitation heading and preview"
+        "Simplify invitation heading and preview",
+        "Arrange invitation photos in one row",
+        "Refine invitation PDF filename and QR layout",
+        "Update invitation fee, approvals and signature wording",
+        "Select invitation recipients with no registered students"
       ],
       "Build, testing and maintenance": [
         "chore: untrack runtime html, download and uploads directories",
@@ -677,7 +741,12 @@
         "chore: bump website version to v0.0.44 [skip-version]",
         "chore: bump website version to v0.0.45 [skip-version]",
         "chore: bump website version to v0.0.46 [skip-version]",
-        "chore: bump website version to v0.0.47 [skip-version]"
+        "chore: bump website version to v0.0.47 [skip-version]",
+        "chore: bump website version to v0.0.48 [skip-version]",
+        "chore: bump website version to v0.0.49 [skip-version]",
+        "chore: bump website version to v0.0.50 [skip-version]",
+        "chore: bump website version to v0.0.51 [skip-version]",
+        "chore: bump website version to v0.0.52 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",
@@ -699,7 +768,8 @@
         "Add local PHP server runner and protected development router",
         "Add source-only implementation and verification backlog",
         "Add school invitation preview and PDF download",
-        "Add visual equipment milestones to school invitations"
+        "Add visual equipment milestones to school invitations",
+        "Add school photo thumbnails to invitation"
       ],
       "Documentation": [
         "docs: clarify HTML cache reset and persistent runtime folders",
