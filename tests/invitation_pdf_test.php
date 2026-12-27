@@ -22,10 +22,22 @@ eval(str_replace('__DIR__', var_export($root, true), $functions));
 $image = base64_encode((string)file_get_contents($root . '/assets/images/email-icons/school.png'));
 $email = buildInvitationEmail('Sekolah Contoh', 'TEST001', $image, $image, $image, $image, 'test-secret', new DateTimeImmutable('2026-12-26'));
 preg_match_all('~<img\s+[^>]*src="([^"]+)"~', $email['html'], $matches);
-if (count($matches[1]) < 20) throw new RuntimeException('Invitation graphics are missing');
+if (count($matches[1]) < 26) throw new RuntimeException('Invitation graphics are missing');
+$photoCount = 0;
 foreach ($matches[1] as $uri) {
-    if (!str_starts_with($uri, 'data:image/png;base64,') || base64_decode(substr($uri, 22), true) === false) {
+    if (!preg_match('~^data:image/(png|jpeg);base64,(.+)$~', $uri, $imageParts)
+        || base64_decode($imageParts[2], true) === false) {
         throw new RuntimeException('Invitation contains an image that is not embedded base64');
+    }
+    if ($imageParts[1] === 'jpeg') $photoCount++;
+}
+if ($photoCount !== 6 || strpos($email['html'], 'Gambar aktiviti program sekolah 1') > strpos($email['html'], 'Pencapaian kemudahan sehingga 30 murid aktif')) {
+    throw new RuntimeException('Six thumbnails must appear before the equipment milestones');
+}
+for ($photo = 1; $photo <= 6; $photo++) {
+    $bytes = file_get_contents($root . '/assets/images/invitation-photos/school-' . $photo . '.jpg');
+    if ($bytes === false || !str_contains($email['html'], 'data:image/jpeg;base64,' . base64_encode($bytes))) {
+        throw new RuntimeException('Missing embedded school thumbnail ' . $photo);
     }
 }
 foreach (['Daftar Sekolah', 'Daftar Guru', 'Daftar Murid', 'Maklumat Program', 'Laman Web Program', 'Sertai WhatsApp'] as $label) {

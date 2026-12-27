@@ -331,13 +331,16 @@ function h(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function invitationImageDataUri(string $path): string
+function invitationImageDataUri(string $path, string $mimeType = 'image/png'): string
 {
+    if (!in_array($mimeType, ['image/png', 'image/jpeg'], true)) {
+        throw new InvalidArgumentException('Unsupported invitation image type.');
+    }
     $image = @file_get_contents($path);
     if ($image === false || $image === '') {
         throw new RuntimeException('Invitation image unavailable: ' . basename($path));
     }
-    return 'data:image/png;base64,' . base64_encode($image);
+    return 'data:' . $mimeType . ';base64,' . base64_encode($image);
 }
 
 function invitationPdf(string $html): string
@@ -523,6 +526,19 @@ function buildInvitationEmail(
     $teacherIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/teacher.png');
     $studentIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/child.png');
     $unsubscribeIconUrl = invitationImageDataUri(__DIR__ . '/assets/images/email-icons/info.png');
+    $schoolPhotoRows = '';
+    for ($photo = 1; $photo <= 6; $photo++) {
+        if (($photo - 1) % 3 === 0) {
+            $schoolPhotoRows .= '<tr>';
+        }
+        $photoUri = invitationImageDataUri(__DIR__ . '/assets/images/invitation-photos/school-' . $photo . '.jpg', 'image/jpeg');
+        $schoolPhotoRows .= '<td width="33%" align="center" valign="middle" style="padding:4px;">'
+            . '<img src="' . $photoUri . '" alt="Gambar aktiviti program sekolah ' . $photo . '" width="120" '
+            . 'style="display:block;width:100%;max-width:120px;height:auto;border:0;">' . '</td>';
+        if ($photo % 3 === 0) {
+            $schoolPhotoRows .= '</tr>';
+        }
+    }
     foreach (equipmentMilestonesUpTo(30) as $milestone) {
         $threshold = (int) $milestone['threshold'];
         $labels = array_map(
@@ -633,6 +649,9 @@ function buildInvitationEmail(
         <li><strong>Sekolah:</strong> peluang memperkukuh aktiviti kokurikulum dan kemudahan teknologi melalui pencapaian penyertaan yang layak.</li>
         <li><strong>Pengiktirafan:</strong> peluang penyertaan dalam pertandingan dan sijil tertakluk kepada syarat serta penyempurnaan modul program.</li>
     </ul>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;margin:12px 0;">
+        {$schoolPhotoRows}
+    </table>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Pencapaian kemudahan sehingga 30 murid aktif</h2>
     <table role="presentation" width="100%" cellspacing="4" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">
         <tr>{$milestoneCards}</tr>
