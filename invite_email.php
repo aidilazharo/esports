@@ -671,7 +671,7 @@ function buildInvitationEmail(
     <div style="padding:15px;background:#eef5ff;border:1px solid #cfe2ff;border-radius:8px;margin:16px 0;">
         <h2 style="font-size:17px;margin:0 0 8px;color:#084298;">Penyertaan dan kemudahan program</h2>
         <p style="margin:0 0 8px;">Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.</p>
-        <p style="margin:0 0 6px;color:#084298;font-size:19px;font-weight:bold;">Hanya sekitar RM8.30 sebulan</p>
+        <p style="margin:0 0 6px;color:#084298;font-size:19px;font-weight:bold;">Hanya sekitar RM8.30 sebulan! (RM100 sekali sahaja bagi latihan selama satu tahun)</p>
         <p style="margin:0;font-size:13px;">Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Anggaran bulanan berdasarkan yuran tahunan dibahagikan kepada 12 bulan. Tiada yuran penyertaan dikenakan kepada guru pasukan.</p>
     </div>
     <h2 style="font-size:17px;color:#084298;margin:20px 0 8px;">Mulakan dengan langkah mudah</h2>
@@ -682,7 +682,7 @@ function buildInvitationEmail(
         <tr><td align="center" style="padding:5px;"><a href="{$safeStudentUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$studentIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Daftar Murid</a></td>
         <td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:12px 6px;text-decoration:none;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:5px;">Maklumat Program</a></td></tr>
     </table>
-    <p style="font-size:13px;margin:0 0 14px;">Pelaksanaan di Pahang merujuk kepada kebenaran JPN Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.</p>
+    <p style="font-size:13px;margin:0 0 14px;">Penyertaan tertakluk kepada kelulusan Jabatan Pendidikan Negeri yang berkenaan serta keputusan pihak sekolah.</p>
     <p style="margin:0 0 14px;">Kami amat mengalu-alukan penyertaan pihak sekolah. Untuk mengetahui lebih lanjut tentang modul, kemudahan dan tatacara penyertaan, sila imbas kod QR Laman Web atau WhatsApp di atas, atau gunakan pautan berikut.</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;">
         <tr><td align="center" style="padding:5px;"><a href="{$safeWebsiteUrl}" style="display:block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;text-decoration:none;border-radius:6px;padding:12px 8px;font-weight:bold;"><img src="{$websiteIconUrl}" width="18" height="18" alt="" style="width:18px;height:18px;border:0;vertical-align:middle;margin-right:7px;">Laman Web Program</a></td>
@@ -696,7 +696,7 @@ function buildInvitationEmail(
     <p style="margin:0;">
         <strong>Ts. Muhamad Aidil Azhar Salim</strong><br>
         Ketua Pegawai Eksekutif<br>
-        <strong>Metadata Berhad</strong>
+        <strong>Metadata Berhad (1573083-A)</strong>
     </p>
 
     <div id="invitation-unsubscribe" style="border-top:1px solid #e5e7eb;margin-top:24px;padding-top:14px;font-size:11px;line-height:1.45;color:#6b7280;">
@@ -734,7 +734,7 @@ MANFAAT KEPADA SEKOLAH
 
 PENYERTAAN DAN KEMUDAHAN PROGRAM
 Sekolah berpeluang menerima kemudahan TV, aksesori permainan dan PlayStation 5 (PS5) mengikut pencapaian ahli aktif yang berdaftar dalam tahun yang sama serta syarat kelayakan program.
-Hanya sekitar RM8.30 sebulan (anggaran berdasarkan RM100 setahun dibahagikan kepada 12 bulan).
+Hanya sekitar RM8.30 sebulan! (RM100 sekali sahaja bagi latihan selama satu tahun)
 Yuran keahlian murid ialah RM100 setahun atau kupon sah, tertakluk kepada terma program. Tiada yuran penyertaan dikenakan kepada guru pasukan.
 
 PENCAPAIAN KEMUDAHAN SEHINGGA 30 MURID AKTIF
@@ -747,7 +747,7 @@ MULAKAN DENGAN LANGKAH MUDAH
 3. Daftar murid secara sukarela dengan kebenaran ibu bapa atau penjaga: {$studentUrl}
 4. Pantau pencapaian melalui portal sekolah: {$websiteUrl}
 
-Pelaksanaan di Pahang merujuk kepada kebenaran JPN Pahang. Penyertaan di negeri lain tertakluk kepada kelulusan pihak berkuasa pendidikan yang berkenaan serta keputusan pihak sekolah.
+Penyertaan tertakluk kepada kelulusan Jabatan Pendidikan Negeri yang berkenaan serta keputusan pihak sekolah.
 
 Kami amat mengalu-alukan penyertaan pihak sekolah. Imbas kod QR dalam e-mel HTML atau gunakan pautan berikut untuk maklumat program dan pertanyaan:
 
@@ -759,7 +759,7 @@ Sekian, terima kasih.
 
 Ts. Muhamad Aidil Azhar Salim
 Ketua Pegawai Eksekutif
-Metadata Berhad
+Metadata Berhad (1573083-A)
 
 Berhenti menerima e-mel: {$unsubscribeUrl}
 
