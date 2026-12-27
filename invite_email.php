@@ -4,7 +4,7 @@
  *
  * Sends ONE school invitation per execution using the Brevo Transactional Email API.
  * Intended for Hostinger Cron every 10 minutes.
- * Production sending is enforced by this script: Monday-Friday, 09:00-15:00 Asia/Kuala_Lumpur (GMT+8).
+ * Automatic invitations may run at any time, including weekends.
  * Opening this page without a key or mode displays a sample invitation.
  * Cron/CLI requests and HTTP requests with a key retain their sending behavior.
  *
@@ -16,7 +16,7 @@
  *   /invite_email?mode=manual&code=CEA4088
  *
  * Manual mode sends immediately to the selected school's real contact_email and bypasses:
- * sending day/time, Cron secret, unsubscribed status, download status,
+ * Cron secret, unsubscribed status, download status,
  * previous invitation status and the 14-day resend interval.
  * A valid school code and email, jpn = 1, no suppression and zero registered students are still required.
  *
@@ -826,30 +826,8 @@ if ($isManual && $requestedCode === '') {
     respond('Manual mode requires a school code. Example: /invite_email?mode=manual&code=CEA4088', 400);
 }
 
-// -----------------------------------------------------------------------------
-// PRODUCTION SENDING WINDOW
-// -----------------------------------------------------------------------------
-// Test mode remains available outside this window.
-// Production email is allowed only Monday-Friday from 09:00:00 through
-// 15:00:59 in Asia/Kuala_Lumpur (GMT+8). With a 10-minute Cron this means
-// sends at 09:00, 09:10, ... 11:50 and 15:00 only.
+// Keep invitation timestamps in Malaysia time; cron controls when a run starts.
 $nowMalaysia = new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur'));
-$malaysiaWeekday = (int) $nowMalaysia->format('N'); // 1 = Monday, 7 = Sunday
-$malaysiaTime = $nowMalaysia->format('H:i:s');
-
-$withinProductionWindow =
-    $malaysiaWeekday >= 1 &&
-    $malaysiaWeekday <= 5 &&
-    $malaysiaTime >= '09:00:00' &&
-    $malaysiaTime <= '15:00:59';
-
-if (!$isTest && !$isManual && !$withinProductionWindow) {
-    respond(
-        'Outside invitation sending window. Production email is allowed Monday-Friday, 09:00-15:00 Asia/Kuala_Lumpur (GMT+8). Current Malaysia time: ' .
-        $nowMalaysia->format('Y-m-d H:i:s l') . '.',
-        200
-    );
-}
 
 if (!$isTest && !$isManual && PHP_SAPI !== 'cli') {
     $cronSecret = trim((string) (getenv('INVITE_CRON_SECRET') ?: ''));
