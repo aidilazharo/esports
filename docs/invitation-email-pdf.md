@@ -1,6 +1,6 @@
 # School invitation PDF attachment
 
-The school invitation attaches a PDF rendered from the same personalised HTML as the email. The JPN Pahang PDF is no longer attached. The invitation's logo, QR codes, signature and icons are embedded as base64 PNG data.
+The school invitation attaches a PDF rendered from the personalised email content, omitting the email-only unsubscribe footer. The JPN Pahang PDF is no longer attached. The invitation's graphics are embedded as base64 PNG or JPEG data.
 
 The server must have PHP 8.1 or newer with DOM, mbstring and GD enabled. After updating the repository and before running the invitation cron, install the locked PHP dependencies from the repository directory:
 
@@ -11,4 +11,4 @@ php tests/invitation_pdf_test.php
 
 Run the command with the same PHP configuration as the cron job. If the PDF library or GD is unavailable, invitation sending stops with an error; it does not send an email with a missing or outdated attachment. The browser preview does not require the PDF library.
 
-Some email clients block base64 images in HTML messages. The attached PDF contains the same images and can still be viewed independently.
+Some email clients block base64 images in HTML messages. The attached PDF contains the invitation's images and can still be viewed independently.

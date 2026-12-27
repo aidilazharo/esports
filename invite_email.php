@@ -343,19 +343,8 @@ function invitationImageDataUri(string $path, string $mimeType = 'image/png'): s
     return 'data:' . $mimeType . ';base64,' . base64_encode($image);
 }
 
-function invitationPdf(string $html): string
+function invitationPdfHtml(string $html): string
 {
-    if (!extension_loaded('gd')) {
-        throw new RuntimeException('The PHP GD extension is required to include invitation images in the PDF.');
-    }
-    $autoload = __DIR__ . '/vendor/autoload.php';
-    if (!is_file($autoload)) {
-        throw new RuntimeException('PDF dependencies are missing. Run composer install on the server.');
-    }
-    require_once $autoload;
-    if (!class_exists(\Dompdf\Dompdf::class)) {
-        throw new RuntimeException('PDF dependencies are outdated. Run composer install on the server.');
-    }
     // Email wrapper tables cannot break across pages in dompdf. Unwrap only
     // the two outer layout tables so the same content can flow across pages.
     $document = new DOMDocument();
@@ -363,6 +352,10 @@ function invitationPdf(string $html): string
         throw new RuntimeException('Unable to prepare the invitation PDF.');
     }
     $xpath = new DOMXPath($document);
+    $footer = $xpath->query('//*[@id="invitation-unsubscribe"]')->item(0);
+    if ($footer && $footer->parentNode) {
+        $footer->parentNode->removeChild($footer);
+    }
     $body = $document->getElementsByTagName('body')->item(0);
     $layout = $xpath->query('//table[@width="782"]')->item(0);
     if (!$body || !$layout) {
@@ -387,8 +380,29 @@ function invitationPdf(string $html): string
     if ($contentHtml === false) {
         throw new RuntimeException('Unable to prepare the invitation PDF.');
     }
-    $pdfHtml = '<!doctype html><html><head><meta charset="UTF-8"></head><body>'
+    return '<!doctype html><html><head><meta charset="UTF-8"></head><body>'
         . $contentHtml . '</body></html>';
+}
+
+function invitationPdfFilename(string $schoolCode): string
+{
+    return 'Metadata-Berhad-Jemputan-STEM-eSports-' . preg_replace('/[^A-Za-z0-9_-]/', '', $schoolCode) . '.pdf';
+}
+
+function invitationPdf(string $html): string
+{
+    if (!extension_loaded('gd')) {
+        throw new RuntimeException('The PHP GD extension is required to include invitation images in the PDF.');
+    }
+    $autoload = __DIR__ . '/vendor/autoload.php';
+    if (!is_file($autoload)) {
+        throw new RuntimeException('PDF dependencies are missing. Run composer install on the server.');
+    }
+    require_once $autoload;
+    if (!class_exists(\Dompdf\Dompdf::class)) {
+        throw new RuntimeException('PDF dependencies are outdated. Run composer install on the server.');
+    }
+    $pdfHtml = invitationPdfHtml($html);
     $options = new \Dompdf\Options();
     $options->set('isRemoteEnabled', false);
     $options->set('defaultFont', 'DejaVu Sans');
@@ -585,7 +599,7 @@ function buildInvitationEmail(
             <td valign="middle" align="right" style="white-space:nowrap;">
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="right" style="border-collapse:collapse;margin-left:auto;">
                     <tr>
-                        <td valign="middle" align="center" style="padding:0 10px 0 0;font-size:10px;color:#4b5563;text-align:center;">
+                        <td valign="middle" align="center" style="padding:0 10px 0 0;">
                             <a href="{$safeWebsiteUrl}" style="color:#1f2937;text-decoration:none;">
                                 <img
                                     src="data:image/png;base64,{$websiteQrBase64}"
@@ -593,11 +607,10 @@ function buildInvitationEmail(
                                     width="66"
                                     style="display:block;width:66px;height:66px;border:0;margin:0 auto 3px auto;"
                                 >
-                                Laman Web
                             </a>
                         </td>
 
-                        <td valign="middle" align="center" style="padding:0;font-size:10px;color:#4b5563;text-align:center;">
+                        <td valign="middle" align="center" style="padding:0;">
                             <a href="{$safeWhatsappUrl}" style="color:#1f2937;text-decoration:none;">
                                 <img
                                     src="data:image/png;base64,{$whatsappQrBase64}"
@@ -605,9 +618,12 @@ function buildInvitationEmail(
                                     width="66"
                                     style="display:block;width:66px;height:66px;border:0;margin:0 auto 3px auto;"
                                 >
-                                WhatsApp
                             </a>
                         </td>
+                    </tr>
+                    <tr>
+                        <td align="center" style="padding:3px 10px 0 0;font-size:10px;line-height:1.2;text-align:center;"><a href="{$safeWebsiteUrl}" style="color:#1f2937;text-decoration:none;">Laman Web</a></td>
+                        <td align="center" style="padding:3px 0 0;font-size:10px;line-height:1.2;text-align:center;"><a href="{$safeWhatsappUrl}" style="color:#1f2937;text-decoration:none;">WhatsApp</a></td>
                     </tr>
                 </table>
             </td>
@@ -683,7 +699,7 @@ function buildInvitationEmail(
         <strong>Metadata Berhad</strong>
     </p>
 
-    <div style="border-top:1px solid #e5e7eb;margin-top:24px;padding-top:14px;font-size:11px;line-height:1.45;color:#6b7280;">
+    <div id="invitation-unsubscribe" style="border-top:1px solid #e5e7eb;margin-top:24px;padding-top:14px;font-size:11px;line-height:1.45;color:#6b7280;">
         E-mel ini dihantar kepada pihak sekolah berkaitan program di atas. Jika pihak tuan/puan tidak lagi ingin menerima e-mel daripada kami,
         sila <a href="{$safeUnsubscribeUrl}" style="display:inline-block;background:#ffffff;color:#0d6efd;border:1px solid #cfe2ff;border-radius:6px;padding:7px 9px;text-decoration:none;"><img src="{$unsubscribeIconUrl}" width="14" height="14" alt="" style="width:14px;height:14px;border:0;vertical-align:middle;margin-right:5px;">klik di sini untuk berhenti menerima e-mel</a>.
     </div>
@@ -995,7 +1011,7 @@ try {
     $invitationPdf = invitationPdf($email['html']);
     $payload['attachment'] = [[
         'content' => base64_encode($invitationPdf),
-        'name' => 'Jemputan-STEM-eSports-' . preg_replace('/[^A-Za-z0-9_-]/', '', $schoolCode) . '.pdf',
+        'name' => invitationPdfFilename($schoolCode),
     ]];
 
     if ($replyToEmail !== '') {

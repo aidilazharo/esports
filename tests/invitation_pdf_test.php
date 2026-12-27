@@ -51,6 +51,21 @@ foreach (equipmentMilestonesUpTo(30) as $milestone) {
 if (str_contains($email['html'], 'Surat kebenaran JPN Pahang dilampirkan')) {
     throw new RuntimeException('Old attachment wording remains');
 }
+$htmlDocument = new DOMDocument();
+$htmlDocument->loadHTML($email['html'], LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+$xpath = new DOMXPath($htmlDocument);
+$qrTable = $xpath->query('//img[@alt="QR Laman Web"]/ancestor::table[1]')->item(0);
+$qrRows = $qrTable ? $xpath->query('./tr | ./tbody/tr', $qrTable) : false;
+if (!$qrRows || $qrRows->length !== 2 || !str_contains($qrRows->item(1)->textContent, 'Laman Web') || !str_contains($qrRows->item(1)->textContent, 'WhatsApp')) {
+    throw new RuntimeException('QR labels must appear in a separate row below the QR codes');
+}
+if (invitationPdfFilename('CEA4088') !== 'Metadata-Berhad-Jemputan-STEM-eSports-CEA4088.pdf') {
+    throw new RuntimeException('Unexpected PDF attachment filename');
+}
+$pdfHtml = invitationPdfHtml($email['html']);
+if (!str_contains($email['html'], 'id="invitation-unsubscribe"') || str_contains($pdfHtml, 'invitation-unsubscribe') || str_contains($pdfHtml, 'berhenti menerima e-mel')) {
+    throw new RuntimeException('Unsubscribe section must be in the email but omitted from the PDF');
+}
 $pdf = invitationPdf($email['html']);
 if (!str_starts_with($pdf, '%PDF-') || strlen($pdf) < 1000) throw new RuntimeException('Invalid invitation PDF');
 if (!str_contains($source, "invitationPdf(\$email['html'])") || str_contains($source, "'name' => 'jpnp.pdf'")) {
