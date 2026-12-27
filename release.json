@@ -4,10 +4,10 @@
   "branch": "main",
   "history_complete": true,
   "scope": "All commits reachable from main or commit tags; self-generated ledger commits excluded; unmerged untagged branches excluded.",
-  "total_commit_count": 109,
+  "total_commit_count": 111,
   "releases": [],
   "unreleased": {
-    "commit_count": 109,
+    "commit_count": 111,
     "commits": [
       {
         "sha": "905a6ed321a7e046a22a1da54a9e545e5b7a221d",
@@ -553,6 +553,16 @@
         "sha": "1db7ac0c5296116f8067b26c0a0aa3226ae7010c",
         "date": "2026-12-27T13:17:44Z",
         "subject": "chore: bump website version to v0.0.52 [skip-version]"
+      },
+      {
+        "sha": "f417304bfd44b43ac28ad74df7982bf5c637d6d1",
+        "date": "2026-12-27T21:45:45+08:00",
+        "subject": "Allow invitation cron to run at any time"
+      },
+      {
+        "sha": "41b598947f2fb39538c9725551997e91add2fb6b",
+        "date": "2026-12-27T13:46:06Z",
+        "subject": "chore: bump website version to v0.0.53 [skip-version]"
       }
     ],
     "changes": [
@@ -663,7 +673,9 @@
       "Update invitation fee, approvals and signature wording",
       "chore: bump website version to v0.0.51 [skip-version]",
       "Select invitation recipients with no registered students",
-      "chore: bump website version to v0.0.52 [skip-version]"
+      "chore: bump website version to v0.0.52 [skip-version]",
+      "Allow invitation cron to run at any time",
+      "chore: bump website version to v0.0.53 [skip-version]"
     ],
     "changes_by_category": {
       "Updates": [
@@ -689,7 +701,8 @@
         "Arrange invitation photos in one row",
         "Refine invitation PDF filename and QR layout",
         "Update invitation fee, approvals and signature wording",
-        "Select invitation recipients with no registered students"
+        "Select invitation recipients with no registered students",
+        "Allow invitation cron to run at any time"
       ],
       "Build, testing and maintenance": [
         "chore: untrack runtime html, download and uploads directories",
@@ -746,7 +759,8 @@
         "chore: bump website version to v0.0.49 [skip-version]",
         "chore: bump website version to v0.0.50 [skip-version]",
         "chore: bump website version to v0.0.51 [skip-version]",
-        "chore: bump website version to v0.0.52 [skip-version]"
+        "chore: bump website version to v0.0.52 [skip-version]",
+        "chore: bump website version to v0.0.53 [skip-version]"
       ],
       "Features": [
         "feat: show website version and enable automatic patch bump [skip-version]",

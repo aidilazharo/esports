@@ -5,7 +5,7 @@ Repository: `aidilazharo/esports`
 Generated from Git ancestry. Published means a GitHub release exists; tagged or draft is not proof of deployment.
 Schoolday platform markers are listed separately and do not imply store approval.
 
-Tracked source commits: **109**. Release groups: **0**.
+Tracked source commits: **111**. Release groups: **0**.
 
 ## Unreleased
 
@@ -34,6 +34,7 @@ Tracked source commits: **109**. Release groups: **0**.
 - Refine invitation PDF filename and QR layout
 - Update invitation fee, approvals and signature wording
 - Select invitation recipients with no registered students
+- Allow invitation cron to run at any time
 
 ### Build, testing and maintenance
 
@@ -92,6 +93,7 @@ Tracked source commits: **109**. Release groups: **0**.
 - chore: bump website version to v0.0.50 [skip-version]
 - chore: bump website version to v0.0.51 [skip-version]
 - chore: bump website version to v0.0.52 [skip-version]
+- chore: bump website version to v0.0.53 [skip-version]
 
 ### Features
 
