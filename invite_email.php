@@ -16,12 +16,13 @@
  *   /invite_email?mode=manual&code=CEA4088
  *
  * Manual mode sends immediately to the selected school's real contact_email and bypasses:
- * sending day/time, Cron secret, state, unsubscribed status, download status,
+ * sending day/time, Cron secret, unsubscribed status, download status,
  * previous invitation status and the 14-day resend interval.
- * A valid school code, valid contact_email, jpn = 1 and no school email suppression are still required.
+ * A valid school code and email, jpn = 1, no suppression and zero registered students are still required.
  *
  * Test mode always sends to aidilazhar@me.com and never updates invite_email/invite_date/invite_read. The selected school must have jpn = 1.
- * Production excludes schools that unsubscribed or already downloaded the programme file.
+ * Production selects across all states and excludes schools with registered students,
+ * those that unsubscribed, and those that already downloaded the programme file.
  * A school is eligible when never sent, manually reset (invite_email = 0), or the DATE part of invite_date is more than 14 days old.
  * invite_date stores the full Kuala Lumpur date/time; email text displays the date only.
  * invite_read is a boolean flag: 0 = not opened, 1 = opened.
@@ -70,6 +71,7 @@ function loadInviteEnv(string $file): void
 
 loadInviteEnv(__DIR__ . '/.env');
 require_once __DIR__ . '/includes/equipment_entitlements.php';
+require_once __DIR__ . '/includes/invitation_candidates.php';
 $previewInvitation = PHP_SAPI !== 'cli'
     && strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'GET'
     && (strtolower(trim((string) ($_GET['mode'] ?? ''))) === 'preview'
@@ -800,7 +802,6 @@ $apiKey = trim((string) (getenv('BREVO_API_KEY') ?: ''));
 $senderEmail = trim((string) (getenv('BREVO_SENDER_EMAIL') ?: ''));
 $senderName = trim((string) (getenv('BREVO_SENDER_NAME') ?: 'Metadata Berhad'));
 $replyToEmail = trim((string) (getenv('BREVO_REPLY_TO_EMAIL') ?: $senderEmail));
-$targetState = trim((string) (getenv('INVITE_STATE') ?: 'Pahang'));
 $unsubscribeSecret = trim((string) (getenv('INVITE_UNSUBSCRIBE_SECRET') ?: ''));
 
 if ($apiKey === '' || $senderEmail === '') {
@@ -906,12 +907,13 @@ try {
             $stmt = $pdo->prepare(
                 'SELECT id, school_code, school_name, contact_email, state, download_file, invite_email, invite_date, unsubscribed, COALESCE(jpn, 0) AS jpn
                  FROM schools
-                 WHERE state = ?
-                   AND COALESCE(jpn, 0) = 1
+                 WHERE COALESCE(jpn, 0) = 1
+                 ' . $schoolEmailGate . '
+                   AND NOT EXISTS (SELECT 1 FROM students st WHERE st.school_id = schools.id)
                  ORDER BY id
                  LIMIT 1'
             );
-            $stmt->execute([$targetState]);
+            $stmt->execute();
         }
 
         $school = $stmt->fetch();
@@ -920,39 +922,10 @@ try {
         }
         $recipientEmail = TEST_EMAIL;
     } else {
-        $stmt = $pdo->prepare(
-            'SELECT id, school_code, school_name, contact_email, state, download_file, invite_email, invite_date, unsubscribed, COALESCE(jpn, 0) AS jpn
-             FROM schools
-             WHERE state = ?
-               AND COALESCE(jpn, 0) = 1
-             ' . $schoolEmailGate . '
-               AND COALESCE(unsubscribed, 0) = 0
-               AND COALESCE(download_file, 0) = 0
-               AND (
-                    COALESCE(invite_email, 0) = 0
-                    OR invite_date IS NULL
-                    OR DATE(invite_date) < DATE_SUB(DATE(UTC_TIMESTAMP() + INTERVAL 8 HOUR), INTERVAL 14 DAY)
-               )
-               AND contact_email IS NOT NULL
-               AND TRIM(contact_email) <> \'\'
-             ORDER BY CASE
-                          WHEN COALESCE(invite_email, 0) = 0 OR invite_date IS NULL THEN 0
-                          ELSE 1
-                      END,
-                      invite_date ASC,
-                      id ASC
-             LIMIT 100'
-        );
-        $stmt->execute([$targetState]);
+        $stmt = $pdo->prepare(invitationCandidateSql($schoolEmailGate));
+        $stmt->execute();
 
-        $school = null;
-        foreach ($stmt->fetchAll() as $candidate) {
-            $candidateEmail = trim((string) $candidate['contact_email']);
-            if (filter_var($candidateEmail, FILTER_VALIDATE_EMAIL)) {
-                $school = $candidate;
-                break;
-            }
-        }
+        $school = invitationFirstValidCandidate($stmt);
 
         if (!$school) {
             respond('No pending or resend-eligible school with jpn = 1 and a valid email address was found.');
@@ -963,6 +936,12 @@ try {
 
     if (schoolEmailIsSuppressed($pdo, (int) $school['id'])) {
         respond('Email disabled: this school is listed in the directory but is not activated for school communication.', 403);
+    }
+
+    // Recheck immediately before building the message; manual sends obey the
+    // same zero-student rule, while test emails remain available for any school.
+    if (!$isTest && invitationSchoolHasStudents($pdo, (int) $school['id'])) {
+        respond('Invitation not sent: this school already has registered students.', 409);
     }
 
     $schoolName = trim((string) $school['school_name']);
